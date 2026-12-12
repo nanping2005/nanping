@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js ">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  try { var m = localStorage.getItem('site-theme'); if (!m) { var h = new Date().getHours(); m = (h >= 18 || h < 6) ? 'dark' : 'light'; } if (m === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电影感 — 楠萍 | 风光与航拍摄影</title>
+  <meta name="description" content="从电影中学习光与影的语言：色彩叙事、镜头选择与调色配方的拆解笔记。">
+  <link rel="canonical" href="https://nanping.kdns.fr/cinema">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="电影感 — 楠萍 | 风光与航拍摄影">
+  <meta property="og:description" content="从电影中学习光与影的语言：色彩叙事、镜头选择与调色配方的拆解笔记。">
+  <meta property="og:url" content="https://nanping.kdns.fr/cinema">
+  <meta property="og:image" content="https://nanping.kdns.fr/img/og/og-cinema.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="电影感 — 楠萍 | 风光与航拍摄影">
+  <meta name="twitter:description" content="从电影中学习光与影的语言：色彩叙事、镜头选择与调色配方的拆解笔记。">
+  <meta name="twitter:image" content="https://nanping.kdns.fr/img/og/og-cinema.jpg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <!-- 首屏关键资源:主图与中文标题字体 -->
+  <link rel="preload" as="image" fetchpriority="high"
+        href="/img/p/karst-night-2200.webp"
+        imagesrcset="/img/p/karst-night-1400.webp 1400w, /img/p/karst-night-2200.webp 2200w" imagesizes="100vw">
+  <link rel="preload" as="font" type="font/woff2" href="/font/serif-sc-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <!-- 动画库全部本地自托管,不依赖外部 CDN -->
+  <script src="/vendor/gsap.min.js" defer></script>
+  <script src="/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/vendor/SplitText.min.js" defer></script>
+  <script src="/vendor/Flip.min.js" defer></script>
+  <script src="/vendor/lenis.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- ═══ 导航 ═══ -->
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__logo" href="/" aria-label="楠萍，首页"><b>楠萍</b><small>Nanping · Zhaoqing</small></a>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="主导航">
+      <a href="/portfolio">作品</a>
+      <a href="/cinema" aria-current="page">电影感</a>
+      <a href="/blog">动态</a>
+      <a href="/about">关于</a>
+      <a href="/contact">联系</a>
+      </nav>
+      <button class="nav__theme" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-controls="menu" aria-expanded="false" aria-label="打开菜单"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu aria-label="菜单">
+  <a href="/portfolio"><span class="num">01</span>作品</a>
+  <a href="/cinema"><span class="num">02</span>电影感</a>
+  <a href="/blog"><span class="num">03</span>动态</a>
+  <a href="/about"><span class="num">04</span>关于</a>
+  <a href="/contact"><span class="num">05</span>联系</a>
+  <div class="menu__foot"><span>楠萍 · 风光 / 航拍</span><span>广东肇庆</span></div>
+</div>
+<main id="main">
+  <!-- ═══ 首屏 ═══ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" style="--lqip:url(/img/p/karst-night-20.webp)">
+      <img src="/img/p/karst-night-2200.webp"
+           srcset="/img/p/karst-night-1400.webp 1400w, /img/p/karst-night-2200.webp 2200w"
+           sizes="100vw" width="2200" height="2038" fetchpriority="high" decoding="async"
+           alt="夜景摄影作品">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__meta eyebrow" data-hero-el>楠萍<i aria-hidden="true"></i>Cinematic Aesthetics · 从银幕到取景器</p>
+      <div class="hero__bottom">
+        <h1 class="hero__title" id="hero-title">电影感</h1>
+        <div class="hero__aside"><p class="hero__note" data-hero-el>《小姐》色彩拆解<br>六个摄影配方</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ 引言 ═══ -->
+  <section class="section" aria-labelledby="cinema-intro">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="cinema-intro">什么是「电影感」</h2>
+        <p>电影感不是一种滤镜，而是一套视觉语言系统——它来自镜头的光学特性、布光的层次逻辑、色彩的情绪编排，以及构图的叙事意识。当我们说一张照片“很电影”，其实是在说它懂得用影像讲故事的语法。</p>
+        <p>这篇文章从韩国导演朴赞郁的《小姐》(The Handmaiden, 2016) 出发，拆解电影感的核心密码，以及如何将这套语言翻译到静态摄影中。</p>
+        <blockquote>
+          <p>每一帧画面都应该有自己的气味。对我来说，电影感就是让观众不仅看到，还能感觉到画面里的温度和湿度。</p>
+          <footer>—— 丁正勋 (Chung Chung-hoon)，摄影指导</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ 《小姐》三幕:整幅剧照逐章揭开(photo-chapters) ═══ -->
+  <section class="chapters" data-chapters aria-label="《小姐》的色彩美学">
+    <article class="chapter">
+      <div class="chapter__media" style="--lqip:url(/img/films/hm1-20.webp)"><img src="/img/films/hm1-1400.webp" srcset="/img/films/hm1-800.webp 800w, /img/films/hm1-1400.webp 1400w" sizes="100vw" width="1400" height="933" loading="lazy" decoding="async" alt="《小姐》剧照：骗局之屋"></div>
+      <div class="chapter__shade" aria-hidden="true"></div>
+      <div class="chapter__panel">
+        <p class="eyebrow">第一幕 · 骗局之屋</p>
+        <h2 class="chapter__title">骗局之屋</h2>
+        <p class="chapter__text">影片前半段发生在日据时期的豪宅中，色彩被高度克制——墨绿色的壁纸、深棕色的木制家具、灰绿色的和服。摄影指导丁正勋大量使用<strong>柔光箱加网格</strong>，让光线像被滤过一样均匀而收敛，暗部细节隐没在近乎黑色的阴影里，营造出压抑、阴谋的氛围。 关键技巧：暗部压缩 + 单一主色调 + 柔光散射。这种配色策略让画面看起来“昂贵”而克制——这也是电影感的常见特征：<strong>色彩是叙事工具，不是装饰。</strong></p>
+        <ul class="tags"><li>低饱和度</li><li>冷调为主</li><li>暗部压缩</li></ul><ul class="palette"><li><i style="background:#2d4a3e"></i>深墨绿</li><li><i style="background:#8b3a2e"></i>暗红</li><li><i style="background:#1a1c20"></i>玄黑</li><li><i style="background:#d4c4ae"></i>亚麻</li><li><i style="background:#6a7a6a"></i>灰绿</li></ul>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__media" style="--lqip:url(/img/films/hm2-20.webp)"><img src="/img/films/hm2-1400.webp" srcset="/img/films/hm2-800.webp 800w, /img/films/hm2-1400.webp 1400w" sizes="100vw" width="1400" height="1187" loading="lazy" decoding="async" alt="《小姐》剧照：欲望之庭"></div>
+      <div class="chapter__shade" aria-hidden="true"></div>
+      <div class="chapter__panel">
+        <p class="eyebrow">第二幕 · 欲望之庭</p>
+        <h2 class="chapter__title">欲望之庭</h2>
+        <p class="chapter__text">随着剧情深入，色彩开始“解冻”。庭院场景中，阳光透过树叶洒下的光斑被镜头夸张放大，形成柔和的光晕。丁正勋使用了<strong>Cooke S4 系列镜头</strong>——以柔和肤色还原和高光滚落特性著称——让女性的肤色呈现出瓷器般的温润质感。 关键技巧：暖色渗入冷色环境 + 柔光镜头 + 前景虚化。这是电影感摄影中最实用的手法之一：<strong>在画面中制造色彩温差</strong>，冷色调环境中留一处暖光，立刻有了故事感。</p>
+        <ul class="tags"><li>暖调渗透</li><li>金色高光</li><li>柔焦</li></ul><ul class="palette"><li><i style="background:#c4a050"></i>琥珀金</li><li><i style="background:#4a6a3a"></i>苔绿</li><li><i style="background:#e8d8c0"></i>米白</li><li><i style="background:#8a6050"></i>赭石</li><li><i style="background:#2a3a3a"></i>墨青</li></ul>
+      </div>
+    </article>
+    <article class="chapter">
+      <div class="chapter__media" style="--lqip:url(/img/films/hm3-20.webp)"><img src="/img/films/hm3-1400.webp" srcset="/img/films/hm3-800.webp 800w, /img/films/hm3-1400.webp 1400w" sizes="100vw" width="1400" height="788" loading="lazy" decoding="async" alt="《小姐》剧照：解放之红"></div>
+      <div class="chapter__shade" aria-hidden="true"></div>
+      <div class="chapter__panel">
+        <p class="eyebrow">第三幕 · 解放之红</p>
+        <h2 class="chapter__title">解放之红</h2>
+        <p class="chapter__text">影片的视觉高潮随着角色的解放而彻底释放——红色成为绝对主角。地下室、逃亡场景以高饱和的红色、深蓝和金色构成近乎表现主义的视觉。丁正勋在此处使用了<strong>更大光比的布光方案</strong>，暗部的细节被刻意牺牲，形成类似 Rembrandt 绘画的戏剧性光影。 关键技巧：大胆使用互补色对撞 + 硬光与柔光交替 + 暗部“沉到底”。从一个器材党的角度看，这种效果很大程度上来自 <strong>ARRI Master Prime 镜头</strong>极高的对比度传递和焦外质感。</p>
+        <ul class="tags"><li>高饱和红</li><li>强对比</li><li>宽动态</li></ul><ul class="palette"><li><i style="background:#8a2020"></i>殷红</li><li><i style="background:#1a1a28"></i>午夜蓝</li><li><i style="background:#d4a050"></i>烛光金</li><li><i style="background:#3a2020"></i>酒红</li><li><i style="background:#e8d0b0"></i>暖白</li></ul>
+      </div>
+    </article>
+  </section>
+  <!-- ═══ 更多片单:每部一张真实剧照 + 色彩/光线笔记 ═══ -->
+  <section class="section" id="films" aria-labelledby="films-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">片单 / More Films</p><h2 class="sec-title">更多可以拆解的片子</h2></div>
+        <p class="sound__hint">剧照版权归各自片方所有，仅作色彩与光线分析引用</p>
+      </header>
+      <div class="films">
+        <article class="film">
+          <figure class="ph"><div class="ph__move"><img src="/img/films/itmfl-1400.webp" srcset="/img/films/itmfl-800.webp 800w, /img/films/itmfl-1400.webp 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="1400" height="875" loading="lazy" decoding="async" alt="《花样年华》剧照"></div></figure>
+          <p class="film__meta">2000 · 王家卫 / 杜可风 · 李屏宾</p>
+          <h3 class="film__title">花样年华</h3>
+          <p class="film__text">六十年代的香港，两个人在狭窄的走廊、楼梯和窗框之间擦肩而过。色彩是这部片子的第二主角：旗袍的饱和红绿、墙纸的暗黄、路灯的暖橙，把克制的气氛一层层叠起来。镜头很少给全景，门框、窗框和镜子把人物框在画中画里。</p>
+          <ul class="tags"><li>饱和红绿</li><li>框中框构图</li><li>实用光源</li></ul>
+        </article>
+        <article class="film">
+          <figure class="ph"><div class="ph__move"><img src="/img/films/budapest-1400.webp" srcset="/img/films/budapest-800.webp 800w, /img/films/budapest-1400.webp 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="1400" height="875" loading="lazy" decoding="async" alt="《布达佩斯大饭店》剧照"></div></figure>
+          <p class="film__meta">2014 · 韦斯·安德森 / 罗伯特·约曼</p>
+          <h3 class="film__title">布达佩斯大饭店</h3>
+          <p class="film__text">粉彩色的糖果世界：粉、薄荷绿、淡紫，加上严格的对称构图和几乎贴着正面的平光。1930 年代那一段用了 1.37:1 的学院画幅，把人物挤在画框正中，几乎没有阴影。</p>
+          <ul class="tags"><li>粉彩配色</li><li>对称构图</li><li>平光</li></ul>
+        </article>
+        <article class="film">
+          <figure class="ph"><div class="ph__move"><img src="/img/films/br2049-1400.webp" srcset="/img/films/br2049-800.webp 800w, /img/films/br2049-1400.webp 1400w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" width="1400" height="875" loading="lazy" decoding="async" alt="《银翼杀手2049》剧照"></div></figure>
+          <p class="film__meta">2017 · 丹尼斯·维伦纽瓦 / 罗杰·迪金斯</p>
+          <h3 class="film__title">银翼杀手2049</h3>
+          <p class="film__text">橙与青的对撞：拉斯维加斯的橙色沙尘和海堤的冷蓝，把同一个世界切成两半。大量体积光和雾气让画面有厚度，人物常常只剩剪影。</p>
+          <ul class="tags"><li>橙青对撞</li><li>体积光</li><li>剪影</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ 电影感摄影配方 ═══ -->
+  <section class="section" aria-labelledby="recipe-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">配方 / Recipes</p><h2 class="sec-title">电影感摄影配方</h2></div>
+        <p class="sound__hint">把你的摄影作品从“好看”变成“像电影”</p>
+      </header>
+      <div class="recipes">
+        <article class="recipe">
+          <p class="recipe__num num">01.</p>
+          <h3 class="recipe__title">镜头选择是第一步</h3>
+          <p class="recipe__text">电影感的核心秘密在镜头里。<strong>老式手动镜头</strong>（如 Zeiss Contax、Leica R、Pentax SMC）因其独特的镀膜和光学设计，天然带有微妙的色彩倾向和焦外个性。变迹滤镜 (Apodization) 镜头如 Sony FE 100mm f/2.8 STF GM 能产生奶油般滚落的焦外，这是电影感的标志之一。</p>
+        </article>
+        <article class="recipe">
+          <p class="recipe__num num">02.</p>
+          <h3 class="recipe__title">光线要有“方向感”</h3>
+          <p class="recipe__text">电影布光的第一原则：<strong>永远让光有明确的动机</strong>。窗光、台灯、烛光——每一束光都应该在画面内找到来源。用<strong>蝴蝶布 (Butterfly Net)</strong> 打散硬光，用<strong>反光板 (Reflector)</strong> 补暗部，用<strong>黑旗 (Flag)</strong> 裁切光区。三步就能把普通窗光变成电影光。</p>
+        </article>
+        <article class="recipe">
+          <p class="recipe__num num">03.</p>
+          <h3 class="recipe__title">色彩编排：三分法</h3>
+          <p class="recipe__text">电影调色的黄金法则：<strong>亮部占 60%，中间调 30%，暗部 10%</strong>——但这是亮度。色彩上则是 <strong>主色 60%、辅助色 30%、点缀色 10%</strong>。《小姐》的配色就是教科书：墨绿(主) / 米白(辅) / 红(点)。三分法让画面有层次而不杂乱。</p>
+        </article>
+        <article class="recipe">
+          <p class="recipe__num num">04.</p>
+          <h3 class="recipe__title">画幅与比例</h3>
+          <p class="recipe__text">16:9 或 2.35:1 的电影宽高比是“电影感”的最快捷径。但更重要的是<strong>构图中的“呼吸感”</strong>——人物头顶留白比常规多一点，前景放一些虚化元素（叶子、门框、玻璃），制造<strong>窥视感</strong>。这是朴赞郁最爱的构图语言之一。</p>
+        </article>
+        <article class="recipe">
+          <p class="recipe__num num">05.</p>
+          <h3 class="recipe__title">噪点与颗粒</h3>
+          <p class="recipe__text">数字传感器的干净画面有时候反而“太视频”。适度的<strong>胶片颗粒模拟</strong>（推荐 Deever 或 Alien Skin Exposure）可以给画面覆上一层呼吸感。而高ISO噪点如果控制得好（有纹理但不是彩噪），可以制造出16mm胶片的粗粝质感——这是独立电影感的来源。</p>
+        </article>
+        <article class="recipe">
+          <p class="recipe__num num">06.</p>
+          <h3 class="recipe__title">后期：LUT 是起点不是终点</h3>
+          <p class="recipe__text">直接用电影 LUT 往往效果生硬。正确的做法是：<strong>先校准曝光和白平衡</strong>，然后套 LUT 到 30-50% 强度，最后手动调整曲线——把暗部稍微提亮（抬升 5-10 个点）再压低（Roll-off），制造<strong>柔和的“胶片肩部”</strong>。高光部分做一点柔和压缩，这是数字模拟电影感的关键一步。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ 配乐:16 首本地曲目 + LRC 歌词(不自动播放) ═══ -->
+  <section class="section" id="sound" aria-labelledby="sound-title" data-music>
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">配乐 / Soundtrack</p><h2 class="sec-title" id="sound-title">片尾曲</h2></div>
+        <p class="sound__hint">点封面播放 · 歌词可点击跳播</p>
+      </header>
+      <div class="sound__body">
+        <div class="sound__list" data-music-list role="group" aria-label="歌单"></div>
+        <div class="sound__now">
+          <p class="sound__kicker">正在播放</p>
+          <p class="sound__title" data-music-title>—</p>
+          <p class="sound__artist" data-music-artist></p>
+          <div class="sound__lyrics" data-music-lyrics><p>点击封面开始播放</p></div>
+          <div class="sound__controls">
+            <button type="button" data-music-prev>上一首</button>
+            <button type="button" data-music-play aria-pressed="false">播放</button>
+            <button type="button" data-music-next>下一首</button>
+            <input class="sound__progress" type="range" min="0" max="1000" step="1" value="0" data-music-progress aria-label="播放进度">
+            <span class="sound__time" data-music-time>00:00 / 00:00</span>
+          </div>
+        </div>
+      </div>
+      <audio preload="metadata" data-music-audio></audio>
+    </div>
+  </section>
+  <!-- ═══ 联系 ═══ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="cta__title" id="cta-title">有想拍的画面？<br>欢迎来聊。</h2>
+      <div class="cta__row">
+        <a class="btn btn--solid" href="/contact">联系我</a>
+        <small>风光约拍 · 商业拍摄 · 后期制作</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <p class="footer__mark">楠萍</p>
+      <div class="footer__col">
+        <h3>导航</h3>
+        <a href="/portfolio">作品</a>
+        <a href="/cinema">电影感</a>
+        <a href="/blog">动态</a>
+        <a href="/about">关于</a>
+        <a href="/contact">联系</a>
+      </div>
+      <div class="footer__col">
+        <h3>更多</h3>
+        <a href="/services">服务项目</a>
+        <a href="/equipment">器材</a>
+        <a href="/tips">摄影技巧</a>
+        <a href="https://nanping.kdns.fr" target="_blank" rel="noopener">nanping.kdns.fr</a>
+        <span class="tbd">邮箱与社交账号整理中</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 楠萍 · 风光 / 航拍 · 广东肇庆</span>
+      <span>照片版权归拍摄者所有</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

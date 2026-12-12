@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js ">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+  try { var m = localStorage.getItem('site-theme'); if (!m) { var h = new Date().getHours(); m = (h >= 18 || h < 6) ? 'dark' : 'light'; } if (m === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品集 — 楠萍 | 风光与航拍摄影</title>
+  <meta name="description" content="楠萍的摄影作品集：风光 · 航拍 · 城市 · 自然 · 夜景，共 81 张。点击任意照片可查看大图。">
+  <link rel="canonical" href="https://nanping.kdns.fr/portfolio">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="作品集 — 楠萍 | 风光与航拍摄影">
+  <meta property="og:description" content="楠萍的摄影作品集：风光 · 航拍 · 城市 · 自然 · 夜景，共 81 张。点击任意照片可查看大图。">
+  <meta property="og:url" content="https://nanping.kdns.fr/portfolio">
+  <meta property="og:image" content="https://nanping.kdns.fr/img/og/og-portfolio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="作品集 — 楠萍 | 风光与航拍摄影">
+  <meta name="twitter:description" content="楠萍的摄影作品集：风光 · 航拍 · 城市 · 自然 · 夜景，共 81 张。点击任意照片可查看大图。">
+  <meta name="twitter:image" content="https://nanping.kdns.fr/img/og/og-portfolio.jpg">
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+  <!-- 首屏关键资源:主图与中文标题字体 -->
+  <link rel="preload" as="image" fetchpriority="high"
+        href="/img/p/above-clouds-2200.webp"
+        imagesrcset="/img/p/above-clouds-1400.webp 1400w, /img/p/above-clouds-2200.webp 2200w" imagesizes="100vw">
+  <link rel="preload" as="font" type="font/woff2" href="/font/serif-sc-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <!-- 动画库全部本地自托管,不依赖外部 CDN -->
+  <script src="/vendor/gsap.min.js" defer></script>
+  <script src="/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/vendor/SplitText.min.js" defer></script>
+  <script src="/vendor/Flip.min.js" defer></script>
+  <script src="/vendor/lenis.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- ═══ 导航 ═══ -->
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__logo" href="/" aria-label="楠萍，首页"><b>楠萍</b><small>Nanping · Zhaoqing</small></a>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="主导航">
+      <a href="/portfolio" aria-current="page">作品</a>
+      <a href="/cinema">电影感</a>
+      <a href="/blog">动态</a>
+      <a href="/about">关于</a>
+      <a href="/contact">联系</a>
+      </nav>
+      <button class="nav__theme" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-controls="menu" aria-expanded="false" aria-label="打开菜单"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu aria-label="菜单">
+  <a href="/portfolio"><span class="num">01</span>作品</a>
+  <a href="/cinema"><span class="num">02</span>电影感</a>
+  <a href="/blog"><span class="num">03</span>动态</a>
+  <a href="/about"><span class="num">04</span>关于</a>
+  <a href="/contact"><span class="num">05</span>联系</a>
+  <div class="menu__foot"><span>楠萍 · 风光 / 航拍</span><span>广东肇庆</span></div>
+</div>
+<main id="main">
+  <!-- ═══ 首屏 ═══ -->
+  <section class="hero hero--short" aria-labelledby="pf-title">
+    <div class="hero__media" style="--lqip:url(/img/p/above-clouds-20.webp)">
+      <img src="/img/p/above-clouds-2200.webp"
+           srcset="/img/p/above-clouds-1400.webp 1400w, /img/p/above-clouds-2200.webp 2200w"
+           sizes="100vw" width="2200" height="1466" fetchpriority="high" decoding="async"
+           alt="暮色里的云海与山脊剪影，一只鸟从云层上方掠过">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__meta eyebrow" data-hero-el>楠萍<i aria-hidden="true"></i>作品集 · Portfolio</p>
+      <div class="hero__bottom">
+        <h1 class="hero__title" id="pf-title">山湖城江</h1>
+        <div class="hero__aside"><p class="hero__note" data-hero-el>风光 · 航拍 · 城市 · 自然 · 夜景<br>共 <b>81</b> 张</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- ═══ 系列:按主题分组,每组一段话 + 一组照片 ═══ -->
+  <section class="section" id="series" aria-labelledby="series-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">系列 / Series</p><h2 class="sec-title" id="series-title">按主题分组</h2></div>
+        <p class="sound__hint">每组一段话 + 一组照片，点开看大图</p>
+      </header>
+    <article class="series">
+      <header class="series__head">
+        <p class="eyebrow">01 · 6 张</p>
+        <h3 class="series__title">雾与山</h3>
+        <p class="series__text">清晨出门，山脊被雾一层层吃掉，只剩下最近的树和最远的天。等雾散开的过程里快门按得很慢——大多数时候什么也没等到，等到了就是它。</p>
+      </header>
+      <div class="series__grid" data-lb-group>
+        <a class="series__item" href="/img/p/mist-hills-2200.webp" target="_blank" rel="noopener" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/mist-hills-20.webp)"><img src="/img/p/mist-hills-1400.webp" srcset="/img/p/mist-hills-800.webp 800w, /img/p/mist-hills-1400.webp 1400w, /img/p/mist-hills-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">01</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/mist-sun-2200.webp" target="_blank" rel="noopener" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/mist-sun-20.webp)"><img src="/img/p/mist-sun-1400.webp" srcset="/img/p/mist-sun-800.webp 800w, /img/p/mist-sun-1400.webp 1400w, /img/p/mist-sun-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">02</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/mist-peaks-2200.webp" target="_blank" rel="noopener" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/mist-peaks-20.webp)"><img src="/img/p/mist-peaks-1400.webp" srcset="/img/p/mist-peaks-800.webp 800w, /img/p/mist-peaks-1400.webp 1400w, /img/p/mist-peaks-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">03</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/mist-valley-2200.webp" target="_blank" rel="noopener" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/mist-valley-20.webp)"><img src="/img/p/mist-valley-1400.webp" srcset="/img/p/mist-valley-800.webp 800w, /img/p/mist-valley-1400.webp 1400w, /img/p/mist-valley-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">04</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/mist-pines-2200.webp" target="_blank" rel="noopener" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/mist-pines-20.webp)"><img src="/img/p/mist-pines-1400.webp" srcset="/img/p/mist-pines-800.webp 800w, /img/p/mist-pines-1400.webp 1400w, /img/p/mist-pines-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1750" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">05</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/forest-mist-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/forest-mist-20.webp)"><img src="/img/p/forest-mist-1400.webp" srcset="/img/p/forest-mist-800.webp 800w, /img/p/forest-mist-1400.webp 1400w, /img/p/forest-mist-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="968" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">06</span><span>自然</span></figcaption></figure>
+        </a>
+      </div>
+    </article>
+    <article class="series">
+      <header class="series__head">
+        <p class="eyebrow">02 · 6 张</p>
+        <h3 class="series__title">湖与倒影</h3>
+        <p class="series__text">湖面是最耐心的镜子。等风停下来，等光线落平，等倒影把上下两片天连成一片——这一半是水给的。</p>
+      </header>
+      <div class="series__grid" data-lb-group>
+        <a class="series__item" href="/img/p/lake-mirror-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/lake-mirror-20.webp)"><img src="/img/p/lake-mirror-1400.webp" srcset="/img/p/lake-mirror-800.webp 800w, /img/p/lake-mirror-1400.webp 1400w, /img/p/lake-mirror-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1128" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">01</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/violet-lake-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-08-25" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/violet-lake-20.webp)"><img src="/img/p/violet-lake-1400.webp" srcset="/img/p/violet-lake-800.webp 800w, /img/p/violet-lake-1400.webp 1400w, /img/p/violet-lake-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="2107" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">02</span><span>城市</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/lake-skyline-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-07-21" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/lake-skyline-20.webp)"><img src="/img/p/lake-skyline-1400.webp" srcset="/img/p/lake-skyline-800.webp 800w, /img/p/lake-skyline-1400.webp 1400w, /img/p/lake-skyline-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">03</span><span>城市</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/lake-boat-2200.webp" target="_blank" rel="noopener" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/lake-boat-20.webp)"><img src="/img/p/lake-boat-1400.webp" srcset="/img/p/lake-boat-800.webp 800w, /img/p/lake-boat-1400.webp 1400w, /img/p/lake-boat-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">04</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/lake-blossom-2200.webp" target="_blank" rel="noopener" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/lake-blossom-20.webp)"><img src="/img/p/lake-blossom-1400.webp" srcset="/img/p/lake-blossom-800.webp 800w, /img/p/lake-blossom-1400.webp 1400w, /img/p/lake-blossom-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">05</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/bridge-mirror-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/bridge-mirror-20.webp)"><img src="/img/p/bridge-mirror-1400.webp" srcset="/img/p/bridge-mirror-800.webp 800w, /img/p/bridge-mirror-1400.webp 1400w, /img/p/bridge-mirror-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="669" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">06</span><span>城市</span></figcaption></figure>
+        </a>
+      </div>
+    </article>
+    <article class="series">
+      <header class="series__head">
+        <p class="eyebrow">03 · 6 张</p>
+        <h3 class="series__title">城与夜</h3>
+        <p class="series__text">城市在夜里才露出骨架。蓝调时刻那十几分钟，天还没黑透，灯已经亮了；这一组大多拍在那个窗口。</p>
+      </header>
+      <div class="series__grid" data-lb-group>
+        <a class="series__item" href="/img/p/karst-night-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/karst-night-20.webp)"><img src="/img/p/karst-night-1400.webp" srcset="/img/p/karst-night-800.webp 800w, /img/p/karst-night-1400.webp 1400w, /img/p/karst-night-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1297" loading="lazy" decoding="async" alt="夜景摄影作品"></div><figcaption><span class="num">01</span><span>夜景</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/storm-city-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-04-19" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/storm-city-20.webp)"><img src="/img/p/storm-city-1400.webp" srcset="/img/p/storm-city-800.webp 800w, /img/p/storm-city-1400.webp 1400w, /img/p/storm-city-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">02</span><span>城市</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/pagoda-dusk-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-07-03" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/pagoda-dusk-20.webp)"><img src="/img/p/pagoda-dusk-1400.webp" srcset="/img/p/pagoda-dusk-800.webp 800w, /img/p/pagoda-dusk-1400.webp 1400w, /img/p/pagoda-dusk-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="866" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">03</span><span>城市</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/dusk-jinxiang-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/dusk-jinxiang-20.webp)"><img src="/img/p/dusk-jinxiang-1400.webp" srcset="/img/p/dusk-jinxiang-800.webp 800w, /img/p/dusk-jinxiang-1400.webp 1400w, /img/p/dusk-jinxiang-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="900" loading="lazy" decoding="async" alt="城市：金象山"></div><figcaption><span class="num">04</span><span>城市 · 金象山</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/bluehour-tianzhu-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/bluehour-tianzhu-20.webp)"><img src="/img/p/bluehour-tianzhu-1400.webp" srcset="/img/p/bluehour-tianzhu-800.webp 800w, /img/p/bluehour-tianzhu-1400.webp 1400w, /img/p/bluehour-tianzhu-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="821" loading="lazy" decoding="async" alt="城市：天柱岩"></div><figcaption><span class="num">05</span><span>城市 · 天柱岩</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/riverside-night-2200.webp" target="_blank" rel="noopener" data-lb data-model="EZ Controller">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/riverside-night-20.webp)"><img src="/img/p/riverside-night-1400.webp" srcset="/img/p/riverside-night-800.webp 800w, /img/p/riverside-night-1400.webp 1400w, /img/p/riverside-night-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="城市摄影作品"></div><figcaption><span class="num">06</span><span>城市</span></figcaption></figure>
+        </a>
+      </div>
+    </article>
+    <article class="series">
+      <header class="series__head">
+        <p class="eyebrow">04 · 6 张</p>
+        <h3 class="series__title">云与天</h3>
+        <p class="series__text">云是每天都不一样的那张脸。朝霞、晚霞、积云、云海——同一片天，能拍出几百种颜色。</p>
+      </header>
+      <div class="series__grid" data-lb-group>
+        <a class="series__item" href="/img/p/cloudsea-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/cloudsea-20.webp)"><img src="/img/p/cloudsea-1400.webp" srcset="/img/p/cloudsea-800.webp 800w, /img/p/cloudsea-1400.webp 1400w, /img/p/cloudsea-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">01</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/clouds-pano-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-06-13" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/clouds-pano-20.webp)"><img src="/img/p/clouds-pano-1400.webp" srcset="/img/p/clouds-pano-800.webp 800w, /img/p/clouds-pano-1400.webp 1400w, /img/p/clouds-pano-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">02</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/magenta-sky-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/magenta-sky-20.webp)"><img src="/img/p/magenta-sky-1400.webp" srcset="/img/p/magenta-sky-800.webp 800w, /img/p/magenta-sky-1400.webp 1400w, /img/p/magenta-sky-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">03</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/red-sky-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-09-19" data-model="ILCE-7M4">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/red-sky-20.webp)"><img src="/img/p/red-sky-1400.webp" srcset="/img/p/red-sky-800.webp 800w, /img/p/red-sky-1400.webp 1400w, /img/p/red-sky-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="893" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">04</span><span>风光</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/cumulus-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-06-10" data-model="NIKON D850">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/cumulus-20.webp)"><img src="/img/p/cumulus-1400.webp" srcset="/img/p/cumulus-800.webp 800w, /img/p/cumulus-1400.webp 1400w, /img/p/cumulus-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="925" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">05</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/sunset-clouds-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/sunset-clouds-20.webp)"><img src="/img/p/sunset-clouds-1400.webp" srcset="/img/p/sunset-clouds-800.webp 800w, /img/p/sunset-clouds-1400.webp 1400w, /img/p/sunset-clouds-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div><figcaption><span class="num">06</span><span>风光</span></figcaption></figure>
+        </a>
+      </div>
+    </article>
+    <article class="series">
+      <header class="series__head">
+        <p class="eyebrow">05 · 6 张</p>
+        <h3 class="series__title">花与树</h3>
+        <p class="series__text">花期只有几天，树却一直在。这一组拍的是季节的进度条：花开、落尽、只剩枝。</p>
+      </header>
+      <div class="series__grid" data-lb-group>
+        <a class="series__item" href="/img/p/blossom-pink-2200.webp" target="_blank" rel="noopener" data-lb>
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/blossom-pink-20.webp)"><img src="/img/p/blossom-pink-1400.webp" srcset="/img/p/blossom-pink-800.webp 800w, /img/p/blossom-pink-1400.webp 1400w, /img/p/blossom-pink-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="897" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">01</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/plum-2200.webp" target="_blank" rel="noopener" data-lb data-date="2024-03-10" data-model="NEX-6">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/plum-20.webp)"><img src="/img/p/plum-1400.webp" srcset="/img/p/plum-800.webp 800w, /img/p/plum-1400.webp 1400w, /img/p/plum-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">02</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/blossom-white-2200.webp" target="_blank" rel="noopener" data-lb data-date="2025-05-07" data-model="GFX100II">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/blossom-white-20.webp)"><img src="/img/p/blossom-white-1400.webp" srcset="/img/p/blossom-white-800.webp 800w, /img/p/blossom-white-1400.webp 1400w, /img/p/blossom-white-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">03</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/lotus-2200.webp" target="_blank" rel="noopener" data-lb data-date="2025-06-23" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/lotus-20.webp)"><img src="/img/p/lotus-1400.webp" srcset="/img/p/lotus-800.webp 800w, /img/p/lotus-1400.webp 1400w, /img/p/lotus-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="1400" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">04</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/cosmos-2200.webp" target="_blank" rel="noopener" data-lb data-date="2026-01-20" data-model="sony DSC-RX1RM3">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/cosmos-20.webp)"><img src="/img/p/cosmos-1400.webp" srcset="/img/p/cosmos-800.webp 800w, /img/p/cosmos-1400.webp 1400w, /img/p/cosmos-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">05</span><span>自然</span></figcaption></figure>
+        </a>
+        <a class="series__item" href="/img/p/backlit-trees-2200.webp" target="_blank" rel="noopener" data-lb data-date="2025-11-15" data-model="ILCE-7CM2">
+          <figure class="ph"><div class="ph__move" style="--lqip:url(/img/p/backlit-trees-20.webp)"><img src="/img/p/backlit-trees-1400.webp" srcset="/img/p/backlit-trees-800.webp 800w, /img/p/backlit-trees-1400.webp 1400w, /img/p/backlit-trees-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="自然摄影作品"></div><figcaption><span class="num">06</span><span>自然</span></figcaption></figure>
+        </a>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <!-- ═══ 全部作品:分类筛选 + 等宽档案格(点击照片看大图) ═══ -->
+  <section class="section" id="works" aria-labelledby="pf-grid-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">全部作品 / Archive</p><h2 class="sec-title" id="pf-grid-title">全部作品</h2></div>
+        <p class="pf__count" aria-live="polite">共 <b data-pf-count>81</b> 张 <button class="btn" type="button" data-random>手气不错<span class="btn__arrow" aria-hidden="true">→</span></button></p>
+      </header>
+      <div class="filters" data-filters role="group" aria-label="按分类筛选作品">
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部<span class="num">81</span></button>
+        <button class="filter" type="button" data-filter="风光" aria-pressed="false">风光<span class="num">23</span></button>
+        <button class="filter" type="button" data-filter="航拍" aria-pressed="false">航拍<span class="num">7</span></button>
+        <button class="filter" type="button" data-filter="城市" aria-pressed="false">城市<span class="num">18</span></button>
+        <button class="filter" type="button" data-filter="自然" aria-pressed="false">自然<span class="num">21</span></button>
+        <button class="filter" type="button" data-filter="夜景" aria-pressed="false">夜景<span class="num">12</span></button>
+      </div>
+      <div class="pf__grid" data-pf-grid data-lb-group>
+        <a class="pf__item" href="/img/p/storm-violet-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="storm-violet" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/storm-violet-20.webp)"><img src="/img/p/storm-violet-1400.webp" srcset="/img/p/storm-violet-800.webp 800w, /img/p/storm-violet-1400.webp 1400w, /img/p/storm-violet-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">01</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/karst-night-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="karst-night" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/karst-night-20.webp)"><img src="/img/p/karst-night-1400.webp" srcset="/img/p/karst-night-800.webp 800w, /img/p/karst-night-1400.webp 1400w, /img/p/karst-night-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1297" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">02</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lake-mirror-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="lake-mirror" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lake-mirror-20.webp)"><img src="/img/p/lake-mirror-1400.webp" srcset="/img/p/lake-mirror-800.webp 800w, /img/p/lake-mirror-1400.webp 1400w, /img/p/lake-mirror-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1128" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">03</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/cloudsea-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="cloudsea" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/cloudsea-20.webp)"><img src="/img/p/cloudsea-1400.webp" srcset="/img/p/cloudsea-800.webp 800w, /img/p/cloudsea-1400.webp 1400w, /img/p/cloudsea-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">04</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-hills-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-hills" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-hills-20.webp)"><img src="/img/p/mist-hills-1400.webp" srcset="/img/p/mist-hills-800.webp 800w, /img/p/mist-hills-1400.webp 1400w, /img/p/mist-hills-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">05</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-hills-2-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-hills-2" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-hills-2-20.webp)"><img src="/img/p/mist-hills-2-1400.webp" srcset="/img/p/mist-hills-2-800.webp 800w, /img/p/mist-hills-2-1400.webp 1400w, /img/p/mist-hills-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="494" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">06</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-sun-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-sun" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-sun-20.webp)"><img src="/img/p/mist-sun-1400.webp" srcset="/img/p/mist-sun-800.webp 800w, /img/p/mist-sun-1400.webp 1400w, /img/p/mist-sun-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">07</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-sun-2-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-sun-2" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-sun-2-20.webp)"><img src="/img/p/mist-sun-2-1400.webp" srcset="/img/p/mist-sun-2-800.webp 800w, /img/p/mist-sun-2-1400.webp 1400w, /img/p/mist-sun-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2107" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">08</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-peaks-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-peaks" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-peaks-20.webp)"><img src="/img/p/mist-peaks-1400.webp" srcset="/img/p/mist-peaks-800.webp 800w, /img/p/mist-peaks-1400.webp 1400w, /img/p/mist-peaks-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">09</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-peaks-2-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-peaks-2" data-lb data-date="2023-11-26" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-peaks-2-20.webp)"><img src="/img/p/mist-peaks-2-1400.webp" srcset="/img/p/mist-peaks-2-800.webp 800w, /img/p/mist-peaks-2-1400.webp 1400w, /img/p/mist-peaks-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">10</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/forest-mist-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="forest-mist" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/forest-mist-20.webp)"><img src="/img/p/forest-mist-1400.webp" srcset="/img/p/forest-mist-800.webp 800w, /img/p/forest-mist-1400.webp 1400w, /img/p/forest-mist-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="968" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">11</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/forest-mist-2-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="forest-mist-2" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/forest-mist-2-20.webp)"><img src="/img/p/forest-mist-2-1400.webp" srcset="/img/p/forest-mist-2-800.webp 800w, /img/p/forest-mist-2-1400.webp 1400w, /img/p/forest-mist-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">12</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/moon-mist-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="moon-mist" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/moon-mist-20.webp)"><img src="/img/p/moon-mist-1400.webp" srcset="/img/p/moon-mist-800.webp 800w, /img/p/moon-mist-1400.webp 1400w, /img/p/moon-mist-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">13</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/sea-mist-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="sea-mist" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/sea-mist-20.webp)"><img src="/img/p/sea-mist-1400.webp" srcset="/img/p/sea-mist-800.webp 800w, /img/p/sea-mist-1400.webp 1400w, /img/p/sea-mist-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">14</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-lake-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="mist-lake" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-lake-20.webp)"><img src="/img/p/mist-lake-1400.webp" srcset="/img/p/mist-lake-800.webp 800w, /img/p/mist-lake-1400.webp 1400w, /img/p/mist-lake-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">15</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/clouds-pano-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="clouds-pano" data-lb data-date="2024-06-13" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/clouds-pano-20.webp)"><img src="/img/p/clouds-pano-1400.webp" srcset="/img/p/clouds-pano-800.webp 800w, /img/p/clouds-pano-1400.webp 1400w, /img/p/clouds-pano-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">16</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/clouds-pano-2-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="clouds-pano-2" data-lb data-date="2024-06-13" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/clouds-pano-2-20.webp)"><img src="/img/p/clouds-pano-2-1400.webp" srcset="/img/p/clouds-pano-2-800.webp 800w, /img/p/clouds-pano-2-1400.webp 1400w, /img/p/clouds-pano-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">17</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/magenta-sky-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="magenta-sky" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/magenta-sky-20.webp)"><img src="/img/p/magenta-sky-1400.webp" srcset="/img/p/magenta-sky-800.webp 800w, /img/p/magenta-sky-1400.webp 1400w, /img/p/magenta-sky-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">18</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/magenta-sky-2-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="magenta-sky-2" data-lb data-date="2024-06-13" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/magenta-sky-2-20.webp)"><img src="/img/p/magenta-sky-2-1400.webp" srcset="/img/p/magenta-sky-2-800.webp 800w, /img/p/magenta-sky-2-1400.webp 1400w, /img/p/magenta-sky-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2107" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">19</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/storm-city-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="storm-city" data-lb data-date="2024-04-19" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/storm-city-20.webp)"><img src="/img/p/storm-city-1400.webp" srcset="/img/p/storm-city-800.webp 800w, /img/p/storm-city-1400.webp 1400w, /img/p/storm-city-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">20</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/violet-lake-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="violet-lake" data-lb data-date="2024-08-25" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/violet-lake-20.webp)"><img src="/img/p/violet-lake-1400.webp" srcset="/img/p/violet-lake-800.webp 800w, /img/p/violet-lake-1400.webp 1400w, /img/p/violet-lake-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2107" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">21</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/pagoda-dusk-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="pagoda-dusk" data-lb data-date="2024-07-03" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/pagoda-dusk-20.webp)"><img src="/img/p/pagoda-dusk-1400.webp" srcset="/img/p/pagoda-dusk-800.webp 800w, /img/p/pagoda-dusk-1400.webp 1400w, /img/p/pagoda-dusk-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="866" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">22</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/red-sky-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="red-sky" data-lb data-date="2024-09-19" data-model="ILCE-7M4">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/red-sky-20.webp)"><img src="/img/p/red-sky-1400.webp" srcset="/img/p/red-sky-800.webp 800w, /img/p/red-sky-1400.webp 1400w, /img/p/red-sky-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="893" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">23</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/cumulus-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="cumulus" data-lb data-date="2024-06-10" data-model="NIKON D850">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/cumulus-20.webp)"><img src="/img/p/cumulus-1400.webp" srcset="/img/p/cumulus-800.webp 800w, /img/p/cumulus-1400.webp 1400w, /img/p/cumulus-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="925" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">24</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/rooftops-sunset-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="rooftops-sunset" data-lb data-date="2024-05-27" data-model="NIKON D850">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/rooftops-sunset-20.webp)"><img src="/img/p/rooftops-sunset-1400.webp" srcset="/img/p/rooftops-sunset-800.webp 800w, /img/p/rooftops-sunset-1400.webp 1400w, /img/p/rooftops-sunset-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">25</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lake-skyline-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="lake-skyline" data-lb data-date="2024-07-21" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lake-skyline-20.webp)"><img src="/img/p/lake-skyline-1400.webp" srcset="/img/p/lake-skyline-800.webp 800w, /img/p/lake-skyline-1400.webp 1400w, /img/p/lake-skyline-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">26</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/sunrays-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="sunrays" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/sunrays-20.webp)"><img src="/img/p/sunrays-1400.webp" srcset="/img/p/sunrays-800.webp 800w, /img/p/sunrays-1400.webp 1400w, /img/p/sunrays-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">27</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/sunset-clouds-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="sunset-clouds" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/sunset-clouds-20.webp)"><img src="/img/p/sunset-clouds-1400.webp" srcset="/img/p/sunset-clouds-800.webp 800w, /img/p/sunset-clouds-1400.webp 1400w, /img/p/sunset-clouds-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">28</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/river-pagoda-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="river-pagoda" data-lb data-date="2023-07-08" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/river-pagoda-20.webp)"><img src="/img/p/river-pagoda-1400.webp" srcset="/img/p/river-pagoda-800.webp 800w, /img/p/river-pagoda-1400.webp 1400w, /img/p/river-pagoda-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">29</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/dusk-jinxiang-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="dusk-jinxiang" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/dusk-jinxiang-20.webp)"><img src="/img/p/dusk-jinxiang-1400.webp" srcset="/img/p/dusk-jinxiang-800.webp 800w, /img/p/dusk-jinxiang-1400.webp 1400w, /img/p/dusk-jinxiang-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="900" loading="lazy" decoding="async" alt="城市：金象山"></div>
+            <figcaption><span class="num">30</span><span>城市 · 金象山</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/dusk-jinxiang-2-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="dusk-jinxiang-2" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/dusk-jinxiang-2-20.webp)"><img src="/img/p/dusk-jinxiang-2-1400.webp" srcset="/img/p/dusk-jinxiang-2-800.webp 800w, /img/p/dusk-jinxiang-2-1400.webp 1400w, /img/p/dusk-jinxiang-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="900" loading="lazy" decoding="async" alt="城市：金象山"></div>
+            <figcaption><span class="num">31</span><span>城市 · 金象山</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/bluehour-tianzhu-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="bluehour-tianzhu" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/bluehour-tianzhu-20.webp)"><img src="/img/p/bluehour-tianzhu-1400.webp" srcset="/img/p/bluehour-tianzhu-800.webp 800w, /img/p/bluehour-tianzhu-1400.webp 1400w, /img/p/bluehour-tianzhu-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="821" loading="lazy" decoding="async" alt="城市：天柱岩"></div>
+            <figcaption><span class="num">32</span><span>城市 · 天柱岩</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/town-hills-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="town-hills" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/town-hills-20.webp)"><img src="/img/p/town-hills-1400.webp" srcset="/img/p/town-hills-800.webp 800w, /img/p/town-hills-1400.webp 1400w, /img/p/town-hills-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1049" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">33</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/aerial-sunrays-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="aerial-sunrays" data-lb data-date="2025-09-16" data-model="L2D-20c">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/aerial-sunrays-20.webp)"><img src="/img/p/aerial-sunrays-1400.webp" srcset="/img/p/aerial-sunrays-800.webp 800w, /img/p/aerial-sunrays-1400.webp 1400w, /img/p/aerial-sunrays-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">34</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/aerial-storm-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="aerial-storm" data-lb data-date="2024-05-27" data-model="FC2204">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/aerial-storm-20.webp)"><img src="/img/p/aerial-storm-1400.webp" srcset="/img/p/aerial-storm-800.webp 800w, /img/p/aerial-storm-1400.webp 1400w, /img/p/aerial-storm-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1049" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">35</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/river-sandbar-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="river-sandbar" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/river-sandbar-20.webp)"><img src="/img/p/river-sandbar-1400.webp" srcset="/img/p/river-sandbar-800.webp 800w, /img/p/river-sandbar-1400.webp 1400w, /img/p/river-sandbar-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1050" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">36</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/night-aerial-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="night-aerial" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/night-aerial-20.webp)"><img src="/img/p/night-aerial-1400.webp" srcset="/img/p/night-aerial-800.webp 800w, /img/p/night-aerial-1400.webp 1400w, /img/p/night-aerial-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1103" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">37</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/karst-pano-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="karst-pano" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/karst-pano-20.webp)"><img src="/img/p/karst-pano-1400.webp" srcset="/img/p/karst-pano-800.webp 800w, /img/p/karst-pano-1400.webp 1400w, /img/p/karst-pano-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="368" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">38</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/river-pano-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="river-pano" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/river-pano-20.webp)"><img src="/img/p/river-pano-1400.webp" srcset="/img/p/river-pano-800.webp 800w, /img/p/river-pano-1400.webp 1400w, /img/p/river-pano-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="494" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">39</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/river-sunset-pano-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="river-sunset-pano" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/river-sunset-pano-20.webp)"><img src="/img/p/river-sunset-pano-1400.webp" srcset="/img/p/river-sunset-pano-800.webp 800w, /img/p/river-sunset-pano-1400.webp 1400w, /img/p/river-sunset-pano-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1050" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">40</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/above-clouds-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="above-clouds" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/above-clouds-20.webp)"><img src="/img/p/above-clouds-1400.webp" srcset="/img/p/above-clouds-800.webp 800w, /img/p/above-clouds-1400.webp 1400w, /img/p/above-clouds-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">41</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/banyan-aerial-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="banyan-aerial" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/banyan-aerial-20.webp)"><img src="/img/p/banyan-aerial-1400.webp" srcset="/img/p/banyan-aerial-800.webp 800w, /img/p/banyan-aerial-1400.webp 1400w, /img/p/banyan-aerial-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1048" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">42</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/campus-aerial-2200.webp" target="_blank" rel="noopener" data-cat="航拍" data-flip-id="campus-aerial" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/campus-aerial-20.webp)"><img src="/img/p/campus-aerial-1400.webp" srcset="/img/p/campus-aerial-800.webp 800w, /img/p/campus-aerial-1400.webp 1400w, /img/p/campus-aerial-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="航拍摄影作品"></div>
+            <figcaption><span class="num">43</span><span>航拍</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/riverside-night-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="riverside-night" data-lb data-model="EZ Controller">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/riverside-night-20.webp)"><img src="/img/p/riverside-night-1400.webp" srcset="/img/p/riverside-night-800.webp 800w, /img/p/riverside-night-1400.webp 1400w, /img/p/riverside-night-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">44</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/riverside-bluehour-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="riverside-bluehour" data-lb data-date="2024-06-09" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/riverside-bluehour-20.webp)"><img src="/img/p/riverside-bluehour-1400.webp" srcset="/img/p/riverside-bluehour-800.webp 800w, /img/p/riverside-bluehour-1400.webp 1400w, /img/p/riverside-bluehour-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="700" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">45</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/pagoda-gold-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="pagoda-gold" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/pagoda-gold-20.webp)"><img src="/img/p/pagoda-gold-1400.webp" srcset="/img/p/pagoda-gold-800.webp 800w, /img/p/pagoda-gold-1400.webp 1400w, /img/p/pagoda-gold-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">46</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/pagoda-sunset-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="pagoda-sunset" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/pagoda-sunset-20.webp)"><img src="/img/p/pagoda-sunset-1400.webp" srcset="/img/p/pagoda-sunset-800.webp 800w, /img/p/pagoda-sunset-1400.webp 1400w, /img/p/pagoda-sunset-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">47</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/pagoda-sparks-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="pagoda-sparks" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/pagoda-sparks-20.webp)"><img src="/img/p/pagoda-sparks-1400.webp" srcset="/img/p/pagoda-sparks-800.webp 800w, /img/p/pagoda-sparks-1400.webp 1400w, /img/p/pagoda-sparks-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="979" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">48</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/firework-wings-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="firework-wings" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/firework-wings-20.webp)"><img src="/img/p/firework-wings-1400.webp" srcset="/img/p/firework-wings-800.webp 800w, /img/p/firework-wings-1400.webp 1400w, /img/p/firework-wings-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">49</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/tower-moon-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="tower-moon" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/tower-moon-20.webp)"><img src="/img/p/tower-moon-1400.webp" srcset="/img/p/tower-moon-800.webp 800w, /img/p/tower-moon-1400.webp 1400w, /img/p/tower-moon-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2100" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">50</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/fire-show-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="fire-show" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/fire-show-20.webp)"><img src="/img/p/fire-show-1400.webp" srcset="/img/p/fire-show-800.webp 800w, /img/p/fire-show-1400.webp 1400w, /img/p/fire-show-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1016" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">51</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/steel-wool-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="steel-wool" data-lb data-date="2024-02-02" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/steel-wool-20.webp)"><img src="/img/p/steel-wool-1400.webp" srcset="/img/p/steel-wool-800.webp 800w, /img/p/steel-wool-1400.webp 1400w, /img/p/steel-wool-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="632" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">52</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lightning-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="lightning" data-lb data-date="2024-04-19" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lightning-20.webp)"><img src="/img/p/lightning-1400.webp" srcset="/img/p/lightning-800.webp 800w, /img/p/lightning-1400.webp 1400w, /img/p/lightning-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">53</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lightning-2-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="lightning-2" data-lb data-date="2024-04-19" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lightning-2-20.webp)"><img src="/img/p/lightning-2-1400.webp" srcset="/img/p/lightning-2-800.webp 800w, /img/p/lightning-2-1400.webp 1400w, /img/p/lightning-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">54</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/moon-halo-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="moon-halo" data-lb data-date="2024-06-21" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/moon-halo-20.webp)"><img src="/img/p/moon-halo-1400.webp" srcset="/img/p/moon-halo-800.webp 800w, /img/p/moon-halo-1400.webp 1400w, /img/p/moon-halo-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">55</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/pavilion-bluehour-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="pavilion-bluehour" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/pavilion-bluehour-20.webp)"><img src="/img/p/pavilion-bluehour-1400.webp" srcset="/img/p/pavilion-bluehour-800.webp 800w, /img/p/pavilion-bluehour-1400.webp 1400w, /img/p/pavilion-bluehour-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="932" loading="lazy" decoding="async" alt="城市：南昌"></div>
+            <figcaption><span class="num">56</span><span>城市 · 南昌</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/temple-red-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="temple-red" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/temple-red-20.webp)"><img src="/img/p/temple-red-1400.webp" srcset="/img/p/temple-red-800.webp 800w, /img/p/temple-red-1400.webp 1400w, /img/p/temple-red-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">57</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/arch-bridge-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="arch-bridge" data-lb data-date="2026-01-11" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/arch-bridge-20.webp)"><img src="/img/p/arch-bridge-1400.webp" srcset="/img/p/arch-bridge-800.webp 800w, /img/p/arch-bridge-1400.webp 1400w, /img/p/arch-bridge-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">58</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/stars-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="stars" data-lb data-date="2025-05-07" data-model="GFX100II">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/stars-20.webp)"><img src="/img/p/stars-1400.webp" srcset="/img/p/stars-800.webp 800w, /img/p/stars-1400.webp 1400w, /img/p/stars-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">59</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/stars-2-2200.webp" target="_blank" rel="noopener" data-cat="夜景" data-flip-id="stars-2" data-lb data-date="2025-05-07" data-model="GFX100II">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/stars-2-20.webp)"><img src="/img/p/stars-2-1400.webp" srcset="/img/p/stars-2-800.webp 800w, /img/p/stars-2-1400.webp 1400w, /img/p/stars-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2107" loading="lazy" decoding="async" alt="夜景摄影作品"></div>
+            <figcaption><span class="num">60</span><span>夜景</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/rain-street-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="rain-street" data-lb data-date="2025-06-17" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/rain-street-20.webp)"><img src="/img/p/rain-street-1400.webp" srcset="/img/p/rain-street-800.webp 800w, /img/p/rain-street-1400.webp 1400w, /img/p/rain-street-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">61</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/backlit-trees-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="backlit-trees" data-lb data-date="2025-11-15" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/backlit-trees-20.webp)"><img src="/img/p/backlit-trees-1400.webp" srcset="/img/p/backlit-trees-800.webp 800w, /img/p/backlit-trees-1400.webp 1400w, /img/p/backlit-trees-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">62</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/backlit-trees-2-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="backlit-trees-2" data-lb data-date="2024-05-16" data-model="Canon EOS RP">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/backlit-trees-2-20.webp)"><img src="/img/p/backlit-trees-2-1400.webp" srcset="/img/p/backlit-trees-2-800.webp 800w, /img/p/backlit-trees-2-1400.webp 1400w, /img/p/backlit-trees-2-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="787" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">63</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lakeside-banyan-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="lakeside-banyan" data-lb data-date="2026-08-07" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lakeside-banyan-20.webp)"><img src="/img/p/lakeside-banyan-1400.webp" srcset="/img/p/lakeside-banyan-800.webp 800w, /img/p/lakeside-banyan-1400.webp 1400w, /img/p/lakeside-banyan-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">64</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/river-boat-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="river-boat" data-lb data-date="2026-10-11" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/river-boat-20.webp)"><img src="/img/p/river-boat-1400.webp" srcset="/img/p/river-boat-800.webp 800w, /img/p/river-boat-1400.webp 1400w, /img/p/river-boat-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">65</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/riverside-gold-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="riverside-gold" data-lb data-date="2026-10-11" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/riverside-gold-20.webp)"><img src="/img/p/riverside-gold-1400.webp" srcset="/img/p/riverside-gold-800.webp 800w, /img/p/riverside-gold-1400.webp 1400w, /img/p/riverside-gold-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">66</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-road-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="mist-road" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-road-20.webp)"><img src="/img/p/mist-road-1400.webp" srcset="/img/p/mist-road-800.webp 800w, /img/p/mist-road-1400.webp 1400w, /img/p/mist-road-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="2100" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">67</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-bridge-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="mist-bridge" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-bridge-20.webp)"><img src="/img/p/mist-bridge-1400.webp" srcset="/img/p/mist-bridge-800.webp 800w, /img/p/mist-bridge-1400.webp 1400w, /img/p/mist-bridge-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="788" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">68</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-walk-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="mist-walk" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-walk-20.webp)"><img src="/img/p/mist-walk-1400.webp" srcset="/img/p/mist-walk-800.webp 800w, /img/p/mist-walk-1400.webp 1400w, /img/p/mist-walk-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">69</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/cablecar-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="cablecar" data-lb data-date="2025-11-18" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/cablecar-20.webp)"><img src="/img/p/cablecar-1400.webp" srcset="/img/p/cablecar-800.webp 800w, /img/p/cablecar-1400.webp 1400w, /img/p/cablecar-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">70</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-valley-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-valley" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-valley-20.webp)"><img src="/img/p/mist-valley-1400.webp" srcset="/img/p/mist-valley-800.webp 800w, /img/p/mist-valley-1400.webp 1400w, /img/p/mist-valley-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">71</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/mist-pines-2200.webp" target="_blank" rel="noopener" data-cat="风光" data-flip-id="mist-pines" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/mist-pines-20.webp)"><img src="/img/p/mist-pines-1400.webp" srcset="/img/p/mist-pines-800.webp 800w, /img/p/mist-pines-1400.webp 1400w, /img/p/mist-pines-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1750" loading="lazy" decoding="async" alt="风光摄影作品"></div>
+            <figcaption><span class="num">72</span><span>风光</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lake-boat-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="lake-boat" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lake-boat-20.webp)"><img src="/img/p/lake-boat-1400.webp" srcset="/img/p/lake-boat-800.webp 800w, /img/p/lake-boat-1400.webp 1400w, /img/p/lake-boat-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">73</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lake-blossom-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="lake-blossom" data-lb data-date="2026-03-03" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lake-blossom-20.webp)"><img src="/img/p/lake-blossom-1400.webp" srcset="/img/p/lake-blossom-800.webp 800w, /img/p/lake-blossom-1400.webp 1400w, /img/p/lake-blossom-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">74</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/blossom-pink-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="blossom-pink" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/blossom-pink-20.webp)"><img src="/img/p/blossom-pink-1400.webp" srcset="/img/p/blossom-pink-800.webp 800w, /img/p/blossom-pink-1400.webp 1400w, /img/p/blossom-pink-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="897" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">75</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/plum-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="plum" data-lb data-date="2024-03-10" data-model="NEX-6">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/plum-20.webp)"><img src="/img/p/plum-1400.webp" srcset="/img/p/plum-800.webp 800w, /img/p/plum-1400.webp 1400w, /img/p/plum-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="930" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">76</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/blossom-white-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="blossom-white" data-lb data-date="2025-05-07" data-model="GFX100II">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/blossom-white-20.webp)"><img src="/img/p/blossom-white-1400.webp" srcset="/img/p/blossom-white-800.webp 800w, /img/p/blossom-white-1400.webp 1400w, /img/p/blossom-white-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">77</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/lotus-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="lotus" data-lb data-date="2025-06-23" data-model="ILCE-7CM2">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/lotus-20.webp)"><img src="/img/p/lotus-1400.webp" srcset="/img/p/lotus-800.webp 800w, /img/p/lotus-1400.webp 1400w, /img/p/lotus-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1400" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">78</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/cosmos-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="cosmos" data-lb data-date="2026-01-20" data-model="sony DSC-RX1RM3">
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/cosmos-20.webp)"><img src="/img/p/cosmos-1400.webp" srcset="/img/p/cosmos-800.webp 800w, /img/p/cosmos-1400.webp 1400w, /img/p/cosmos-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="933" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">79</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/bridge-mirror-2200.webp" target="_blank" rel="noopener" data-cat="城市" data-flip-id="bridge-mirror" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/bridge-mirror-20.webp)"><img src="/img/p/bridge-mirror-1400.webp" srcset="/img/p/bridge-mirror-800.webp 800w, /img/p/bridge-mirror-1400.webp 1400w, /img/p/bridge-mirror-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="669" loading="lazy" decoding="async" alt="城市摄影作品"></div>
+            <figcaption><span class="num">80</span><span>城市</span></figcaption>
+          </figure>
+        </a>
+        <a class="pf__item" href="/img/p/waterfall-2200.webp" target="_blank" rel="noopener" data-cat="自然" data-flip-id="waterfall" data-lb>
+          <figure class="ph">
+            <div class="ph__move" style="--lqip:url(/img/p/waterfall-20.webp)"><img src="/img/p/waterfall-1400.webp" srcset="/img/p/waterfall-800.webp 800w, /img/p/waterfall-1400.webp 1400w, /img/p/waterfall-2200.webp 2200w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 33vw" width="1400" height="1120" loading="lazy" decoding="async" alt="自然摄影作品"></div>
+            <figcaption><span class="num">81</span><span>自然</span></figcaption>
+          </figure>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 配乐:16 首本地曲目 + LRC 歌词(不自动播放) ═══ -->
+  <section class="section" id="sound" aria-labelledby="sound-title" data-music>
+    <div class="wrap">
+      <header class="sec-head">
+        <div><p class="eyebrow">配乐 / Soundtrack</p><h2 class="sec-title" id="sound-title">片尾曲</h2></div>
+        <p class="sound__hint">点封面播放 · 歌词可点击跳播</p>
+      </header>
+      <div class="sound__body">
+        <div class="sound__list" data-music-list role="group" aria-label="歌单"></div>
+        <div class="sound__now">
+          <p class="sound__kicker">正在播放</p>
+          <p class="sound__title" data-music-title>—</p>
+          <p class="sound__artist" data-music-artist></p>
+          <div class="sound__lyrics" data-music-lyrics><p>点击封面开始播放</p></div>
+          <div class="sound__controls">
+            <button type="button" data-music-prev>上一首</button>
+            <button type="button" data-music-play aria-pressed="false">播放</button>
+            <button type="button" data-music-next>下一首</button>
+            <input class="sound__progress" type="range" min="0" max="1000" step="1" value="0" data-music-progress aria-label="播放进度">
+            <span class="sound__time" data-music-time>00:00 / 00:00</span>
+          </div>
+        </div>
+      </div>
+      <audio preload="metadata" data-music-audio></audio>
+    </div>
+  </section>
+
+  <!-- ═══ 联系 ═══ -->
+  <section class="section cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="cta__title" id="cta-title">有想拍的画面？<br>欢迎来聊。</h2>
+      <div class="cta__row">
+        <a class="btn btn--solid" href="/contact">联系我</a>
+        <small>风光约拍 · 商业拍摄 · 后期制作</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <p class="footer__mark">楠萍</p>
+      <div class="footer__col">
+        <h3>导航</h3>
+        <a href="/portfolio">作品</a>
+        <a href="/cinema">电影感</a>
+        <a href="/blog">动态</a>
+        <a href="/about">关于</a>
+        <a href="/contact">联系</a>
+      </div>
+      <div class="footer__col">
+        <h3>更多</h3>
+        <a href="/services">服务项目</a>
+        <a href="/equipment">器材</a>
+        <a href="/tips">摄影技巧</a>
+        <a href="https://nanping.kdns.fr" target="_blank" rel="noopener">nanping.kdns.fr</a>
+        <span class="tbd">邮箱与社交账号整理中</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 楠萍 · 风光 / 航拍 · 广东肇庆</span>
+      <span>照片版权归拍摄者所有</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
