@@ -8,9 +8,8 @@
 @font-face{font-family:"TWKLausanne";src:url("../font/TWKLausanne-300.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"TWKLausanne";src:url("../font/TWKLausanne-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"TWKLausanne";src:url("../font/TWKLausanne-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-/* 中文标题衬线:只接管汉字与中文标点,拉丁字母/数字落到 TWKLausanne */
-@font-face{font-family:"NPSerif";src:url("../font/serif-sc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;
-  unicode-range:U+2E80-303F,U+3040-33FF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+2014,U+2026}
+/* 中文标题衬线 NPSerif 的 @font-face 不写在这里:子集字体每改一次文案都会变,而 /font/ 是一年的强缓存,
+   地址必须带内容版本号才换得掉。它由 tools/site_shell.py 写进每一页的 <head>(见 FONT_FACE)。 */
 
 /* ---------- Tokens ---------- */
 :root{
@@ -421,14 +420,58 @@ html.no-anim img[loading="lazy"]{opacity:1}
 .tip__list li::before{content:"· "}
 @media (max-width:900px){.tips{grid-template-columns:1fr}.tip{grid-template-columns:1fr}}
 
-/* ── 配方卡(电影感) ── */
-.recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)}
+/* ── 配方卡(电影感):两栏,每条 = 编号 + 标题 + 配图 + 导语 + 要点 ── */
+.recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,9vh,112px) clamp(28px,4vw,64px)}
 .recipe{padding-top:18px;border-top:1px solid var(--line)}
 .recipe__num{font-size:.8125rem;color:var(--accent);letter-spacing:.1em}
-.recipe__title{font-family:var(--ff-serif);font-weight:400;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.4;margin:.35em 0 .6em}
+.recipe__title{font-family:var(--ff-serif);font-weight:400;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.4;margin:.35em 0 .7em}
+.recipe__fig{margin:0 0 22px}
+.recipe__media{aspect-ratio:3/2}
+.recipe__cap{margin-top:10px;font-size:.8125rem;line-height:1.6;color:var(--ink-3)}
 .recipe__text{color:var(--ink-2);line-height:1.85;font-size:.96875rem}
-@media (max-width:1100px){.recipes{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.recipes{grid-template-columns:1fr}}
+.recipe__more{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.recipe__more li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px clamp(14px,1.6vw,24px);padding:14px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.8;color:var(--ink-2)}
+.recipe__more b{font-weight:500;color:var(--ink)}
+.recipes__note{margin-top:clamp(36px,5vw,56px);font-size:.8125rem;line-height:1.7;color:var(--ink-3)}
+
+/* 画幅切换:外框固定 3:2 当“银幕”,里面的画幅跟着 --ar 变,多出来的地方是黑边(不支持容器单位的浏览器退回铺满) */
+.recipe__media--stage{position:relative;background:#0c0b0a;container-type:size}
+.recipe__view{position:absolute;left:50%;top:50%;aspect-ratio:var(--ar);overflow:hidden;transform:translate(-50%,-50%);
+  transition:width .45s var(--ease);width:100%;width:min(100cqw,calc(100cqh * var(--ar)))}
+.ratio{position:absolute;left:50%;bottom:12px;z-index:2;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,11,10,.74);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateX(-50%)}
+.ratio button{padding:.4em 1em;border-radius:999px;font-size:.8125rem;letter-spacing:.08em;color:rgba(244,240,233,.78);transition:background .25s,color .25s}
+.ratio button:hover{color:#f4f0e9}
+.ratio button[aria-pressed="true"]{background:#f4f0e9;color:#1b1916}
+
+/* 调色前后:上层“压平示意”用 clip-path 裁到滑杆位置;透明滑杆铺满整张图,按住左右拖 */
+.wipe{--x:55%}
+.wipe .ph__move img,.wipe:hover .ph__move img{transform:none}       /* 两层要严丝合缝,不做悬停放大 */
+.wipe__before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.wipe__before::after{content:"";position:absolute;top:0;right:0;bottom:0;width:2px;background:#f4f0e9;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.wipe__tag{position:absolute;bottom:12px;z-index:2;padding:.3em .85em;border-radius:999px;background:rgba(12,11,10,.7);color:#f4f0e9;
+  font-size:.75rem;letter-spacing:.08em;pointer-events:none}
+.wipe__tag--l{left:12px}
+.wipe__tag--r{right:12px}
+.wipe__range{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;background:transparent;cursor:ew-resize;touch-action:pan-y;
+  -webkit-appearance:none;appearance:none}
+.wipe__range::-webkit-slider-runnable-track{height:100%;background:transparent}
+.wipe__range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:100%;margin-top:0;background:transparent}
+.wipe__range::-moz-range-track{height:100%;background:transparent}
+.wipe__range::-moz-range-thumb{width:28px;height:100%;border:0;background:transparent}
+html:not(.js) .ratio,html:not(.js) .wipe__before,html:not(.js) .wipe__range,html:not(.js) .wipe__tag{display:none}
+
+/* 剧照取色:三张剧照各配一条主色色块,色块宽度 = 占比 */
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.swatch{margin:0;min-width:0}
+.swatch__img{aspect-ratio:16/10}
+.swatch__bar{display:flex;height:clamp(28px,3vw,40px)}
+.swatch__bar i{display:block;height:100%}
+.swatch figcaption{margin-top:8px;font-size:.75rem;letter-spacing:.12em;color:var(--ink-3)}
+@media (max-width:900px){
+  .recipes{grid-template-columns:1fr}
+  .recipe__more li{grid-template-columns:1fr;gap:2px}
+}
 
 /* ── 片单(电影感页):每部一张真实剧照 + 色彩/光线笔记 ── */
 .films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(20px,2.6vw,36px)}
@@ -558,4 +601,64 @@ html.no-anim [data-develop] img{filter:none}
 .mini__ctrl button:hover{color:var(--ink)}
 .mini__ctrl [data-mini-play]{min-width:92px;padding:.5em 1.2em;border:1px solid var(--ink);border-radius:999px;color:var(--ink)}
 @media (max-width:600px){.mini{right:12px;bottom:12px}}
+
+/* ══════════════════════════════════════════════════════════════════════
+   v6 · 作品指纹(电影感页,2026-12-12)
+   每张作品压成一条色带排成一行,可按 编号 / 分类 / 色相 / 明度 重排(排列按钮由 site.js 绑定后才显示);
+   下方是单张体检:取色条 + 亮度三分条 + 一句描述,可下载成指纹卡。
+   数据与首张的静态内容在 HTML 里,无 JS 时色带仍可点开看大图。
+   ══════════════════════════════════════════════════════════════════════ */
+.fp__hint-touch{display:none}
+@media (pointer:coarse){.fp__hint-mouse{display:none}.fp__hint-touch{display:inline}}      /* 触屏没有悬停,提示换成轻点 */
+.fp__intro{max-width:44em;margin:0 0 clamp(28px,4vw,48px);color:var(--ink-2);line-height:1.9}
+.fp__tools{margin-bottom:16px}
+.fp__strip{display:flex;height:clamp(200px,28vw,380px);gap:1px;user-select:none}
+.fp__cell{position:relative;flex:1 1 0;min-width:0;display:block;overflow:hidden;background:var(--bg-2)}
+.fp__cell img{width:100%;height:100%;object-fit:fill}                            /* 20px 底图拉成细条 */
+.fp__cell::after{content:"";position:absolute;inset:0;transition:box-shadow .2s}
+.fp__cell:hover::after,.fp__cell:focus-visible::after,.fp__cell.is-hot::after{box-shadow:inset 0 0 0 2px var(--bg)}
+.fp__cell:hover,.fp__cell:focus-visible,.fp__cell.is-hot{z-index:2}
+.fp__legend{margin:12px 0 0;font-size:.8125rem;letter-spacing:.06em;line-height:1.6;color:var(--ink-3);min-height:1.6em}
+.fp__panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start;margin-top:clamp(40px,6vw,72px)}
+.fp__fig{margin:0;min-width:0}
+.fp__img{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--bg-2)}
+.fp__img img{width:100%;height:100%;object-fit:cover;transition:opacity .4s var(--ease)}
+html.js .fp__img img.is-loading{opacity:0}
+html.no-anim .fp__img img{opacity:1}
+.fp__fig figcaption{display:flex;gap:12px;margin-top:10px;font-size:.8125rem;color:var(--ink-3)}
+.fp__fig .num{color:var(--accent)}
+.fp__sub{font-family:var(--ff-serif);font-weight:400;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.4;margin:.35em 0 .6em}
+.fp__label{margin:18px 0 8px;font-size:.75rem;letter-spacing:.12em;color:var(--ink-3)}
+.fp__pal{display:flex;height:clamp(40px,4.6vw,60px)}
+.fp__pal i{display:block;height:100%}
+.fp__roles{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.8125rem;color:var(--ink-2)}
+.fp__roles li{display:flex;align-items:center;gap:7px}
+.fp__roles i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(27,25,22,.16)}
+.fp__roles code{font-family:inherit;letter-spacing:.04em;color:var(--ink-3)}
+.fp__bar{position:relative;display:flex;height:34px;margin-bottom:4px}
+.fp__z{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;font-size:.6875rem;letter-spacing:.04em;white-space:nowrap;color:#f4f0e9;transition:width .6s var(--ease);
+  -webkit-text-size-adjust:none;text-size-adjust:none}                                   /* 关掉手机浏览器的字号自动放大,三段文字才一样大 */
+.fp__z--l{background:#ddd5c8;color:#1b1916}
+.fp__z--m{background:#8f877d}
+.fp__z--d{background:#2a2622}
+.fp__bar::before,.fp__bar::after{content:"";position:absolute;top:-5px;bottom:-5px;z-index:1;width:1px;background:var(--accent)}   /* 参考配比 60 / 30 / 10 的刻度线 */
+.fp__bar::before{left:60%}
+.fp__bar::after{left:90%}
+.fp__verdict{margin:16px 0 0;min-height:3.6em;font-size:.9375rem;line-height:1.8;color:var(--ink-2)}
+.fp__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+html:not(.js) .fp__actions{display:none}                                       /* 没有 JS 时这排按钮不起作用 */
+.fp__actions button{padding:.5em 1.1em;border:1px solid var(--line);border-radius:999px;font-size:.875rem;letter-spacing:.06em;color:var(--ink-2);
+  transition:background .25s,color .25s,border-color .25s,opacity .25s}
+.fp__actions button:hover{border-color:var(--ink-2);color:var(--ink)}
+.fp__actions button:disabled{opacity:.5;cursor:progress}
+.fp__actions [data-fp-save]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fp__actions [data-fp-save]:hover{opacity:.86}
+.fp__note{max-width:52em;margin:clamp(28px,4vw,48px) 0 0;font-size:.8125rem;line-height:1.7;color:var(--ink-3)}
+.fp__tip{position:fixed;left:0;top:0;z-index:70;width:min(280px,46vw);padding:8px 8px 10px;background:var(--bg);
+  box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s}   /* 悬停预览:位置由 site.js 写 transform */
+.fp__tip.is-on{opacity:1}
+.fp__tip img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--bg-2)}
+.fp__tip span{display:block;margin-top:6px;font-size:.8125rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.fp__panel{grid-template-columns:1fr}.fp__strip{gap:0}}
+@media (max-width:640px){.fp__tip{display:none}.fp__head{flex-direction:column;align-items:flex-start;gap:10px}.fp__head .eyebrow{white-space:nowrap}}
 

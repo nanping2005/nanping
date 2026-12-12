@@ -375,12 +375,14 @@
   });
 
   /* ================= 页面级:initPage() 可重跑 ================= */
-  var pageCtl = null, railMM = null;
+  var pageCtl = null, railMM = null, lbOpenHook = null, fpTip = null;
 
   function teardownPage() {
     if (pageCtl) { try { pageCtl.abort(); } catch (e) {} pageCtl = null; }
     if (railMM) { try { railMM.revert(); } catch (e) {} railMM = null; }
     if (window.ScrollTrigger) { try { ScrollTrigger.getAll().forEach(function (t) { t.kill(); }); } catch (e) {} }
+    lbOpenHook = null;
+    if (fpTip) { fpTip.remove(); fpTip = null; }
     var lb = $(".lightbox"); if (lb) lb.remove();
     var pc = $(".postcard"); if (pc) pc.remove();
     if (menu && menu.classList.contains("is-open")) setMenu(false);
@@ -638,8 +640,8 @@
         lbIdx = (i + lbItems.length) % lbItems.length;
         var a = lbItems[lbIdx], cap = $("figcaption", a), img = $("img", a);
         lbImg.src = a.getAttribute("href");
-        lbImg.alt = img ? img.alt : "";
-        lbCap.textContent = cap ? $$("span", cap).map(function (s) { return s.textContent.trim(); }).join(" · ") : "";
+        lbImg.alt = a.getAttribute("data-alt") || (img ? img.alt : "");
+        lbCap.textContent = a.getAttribute("data-cap") || (cap ? $$("span", cap).map(function (s) { return s.textContent.trim(); }).join(" · ") : "");
         var shotDate = a.getAttribute("data-date") || "", shotModel = a.getAttribute("data-model") || "";
         lbMeta.textContent = [shotDate, shotModel].filter(Boolean).join(" · ");
         lbMeta.hidden = !(shotDate || shotModel);
@@ -667,6 +669,7 @@
         if (lbOpener) lbOpener.focus();
         lbOpener = null;
       };
+      lbOpenHook = lbOpen;                    /* 页面里别的模块(作品指纹的“看大图”)也能打开灯箱 */
       document.addEventListener("click", function (e) {
         var a = e.target.closest && e.target.closest("a[data-lb]");
         if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -850,6 +853,278 @@
     }
   }
 
+  /* 配方配图上的两个小工具:画幅切换(改 --ar)、调色前后滑杆(改 --x)。无 JS 时只剩静态图 */
+  function initRecipeTools(sig) {
+    $$("[data-ratio-frame]").forEach(function (frame) {
+      frame.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ratio]");
+        if (!b) return;
+        frame.style.setProperty("--ar", b.getAttribute("data-ratio"));
+        $$("[data-ratio]", frame).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var note = $("figcaption [data-ratio-note]", frame.parentNode);
+        if (note) note.textContent = b.getAttribute("data-ratio-label") || "";
+      }, { signal: sig });
+    });
+    $$("[data-wipe]").forEach(function (w) {
+      var r = $("[data-wipe-range]", w);
+      if (!r) return;
+      var sync = function () {
+        /* 滑块宽 28px:分界线跟着滑块中心走,而不是直接跟着取值走 */
+        var t = Math.min(28, w.clientWidth);
+        w.style.setProperty("--x", ((r.value / 100 * (w.clientWidth - t) + t / 2) / w.clientWidth * 100) + "%");
+      };
+      r.addEventListener("input", sync, { signal: sig });
+      sync();
+    });
+  }
+
+  /* ================= 作品指纹(电影感页):每张作品压成一条色带,可重排;下面是单张的取色与亮度三分 =================
+     行格式见 build_pages.py 的 fp_rows();色相分档表 FP_HUES 与描述句 fpVerdict 和那边的 Python 是同一段逻辑,改要一起改。 */
+  var FP_HUES = [[345, 360, "红"], [0, 15, "红"], [15, 45, "橙"], [45, 70, "黄"], [70, 165, "绿"], [165, 195, "青"], [195, 255, "蓝"], [255, 300, "紫"], [300, 345, "品红"]];
+  var FP_ROLES = ["主色", "辅助色", "点缀色"], FP_ZONES = [["l", "亮部"], ["m", "中间调"], ["d", "暗部"]];
+  var fpHueName = function (h) {
+    for (var i = 0; i < FP_HUES.length; i++) if (h >= FP_HUES[i][0] && h < FP_HUES[i][1]) return FP_HUES[i][2];
+    return "";
+  };
+  var fpVerdict = function (r) {
+    var light = r[4][0], mid = r[4][1], dark = r[4][2], tone, name = fpHueName(r[7]);
+    if (dark >= 50) tone = "暗部占了一半以上，画面偏暗。";
+    else if (light >= 50) tone = "亮部占了一半以上，画面偏亮。";
+    else if (Math.max(light, mid, dark) - Math.min(light, mid, dark) <= 12) tone = "亮、中、暗三档比较接近。";
+    else if (mid >= Math.max(light, dark)) tone = "以中间调为主。";
+    else tone = (dark > light ? "暗部" : "亮部") + "最多。";
+    return tone + "亮部 " + light + "%、中间调 " + mid + "%、暗部 " + dark + "%。" +
+      (name ? "主色色相 " + r[7] + "°，偏" + name + "。" : "主色和辅助色都接近中性色。");
+  };
+  var FP_W = 1600, FP_H = 1900, fpCv = null, fpBig = {};
+  var fpLoadBig = function (slug, cb) {
+    if (fpBig[slug]) { cb(fpBig[slug]); return; }
+    var im = new Image();
+    im.onload = function () { fpBig[slug] = im; cb(im); };
+    im.onerror = function () { cb(null); };
+    im.src = "/img/p/" + slug + "-1400.webp";
+  };
+  /* 指纹卡:照片 + 它压成的细条 + 取色 + 亮度三分,浅色纸底,固定 1600×1900 */
+  var fpCard = function (cv, img, r, meta) {
+    var ctx = cv.getContext("2d"), W = FP_W, H = FP_H, m = 80, bw = W - 2 * m, x, y, i, f;
+    var fills = ["#ddd5c8", "#8f877d", "#2a2622"], names = ["亮部", "中间调", "暗部"];
+    var ink = "#1b1916", ink2 = "#5d574f", ink3 = "#9a938a";
+    cv.width = W; cv.height = H;
+    ctx.fillStyle = "#f6f3ee"; ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = ink; ctx.font = "400 66px " + PC_SERIF; ctx.fillText("作品指纹", m, 140);
+    ctx.fillStyle = ink3; ctx.font = "400 24px " + PC_SANS; ctx.fillText("FILM FINGERPRINT · NANPING", m, 186);
+    ctx.textAlign = "right";
+    ctx.fillStyle = ink; ctx.font = "400 34px " + PC_SANS; ctx.fillText("No." + r[1] + "  " + r[2], W - m, 140);
+    ctx.fillStyle = ink3; ctx.font = "400 24px " + PC_SANS;
+    ctx.fillText([r[3], meta.date, meta.model].filter(Boolean).join(" · "), W - m, 186);
+    f = pcFit(img, m, 240, bw, 1000);
+    ctx.drawImage(img, f.x, f.y, f.w, f.h);
+    y = 240 + 1000 + 50;
+    ctx.drawImage(img, m, y, bw, 34);                                   /* 同一张照片压成的“指纹条” */
+    y += 34 + 64;
+    x = m;
+    for (i = 0; i < r[5].length; i++) { f = bw * r[5][i][1] / 100; ctx.fillStyle = r[5][i][0]; ctx.fillRect(x, y, f, 76); x += f; }
+    ctx.font = "400 22px " + PC_SANS; ctx.textAlign = "left";
+    for (i = 0; i < r[5].length; i++) {
+      x = m + i * bw / r[5].length;
+      ctx.fillStyle = r[5][i][0]; ctx.fillRect(x, y + 104, 20, 20);
+      ctx.fillStyle = ink2; ctx.fillText(r[5][i][0] + "  " + r[5][i][1] + "%", x + 30, y + 121);
+    }
+    y += 170;
+    x = m;
+    for (i = 0; i < 3; i++) {
+      f = bw * r[4][i] / 100;
+      ctx.fillStyle = fills[i]; ctx.fillRect(x, y, f, 44);
+      if (f > 96) {
+        ctx.fillStyle = i ? "#f4f0e9" : ink; ctx.font = "400 20px " + PC_SANS; ctx.textAlign = "center";
+        ctx.fillText(names[i] + " " + r[4][i] + "%", x + f / 2, y + 29);
+      }
+      x += f;
+    }
+    ctx.fillStyle = "#a8762f";                                          /* 参考配比 60 / 30 / 10 的刻度线 */
+    ctx.fillRect(m + bw * .6, y - 8, 2, 60);
+    ctx.fillRect(m + bw * .9, y - 8, 2, 60);
+    ctx.font = "400 20px " + PC_SANS; ctx.textAlign = "left"; ctx.fillStyle = ink3;
+    ctx.fillText("两条刻度线 = 参考配比 60 / 30 / 10", m, y + 92);
+    ctx.font = "400 26px " + PC_SANS;                                      /* 角色清单 + 描述句,与页面上的一致 */
+    x = m;
+    r[6].forEach(function (k, j) {
+      var t = FP_ROLES[j] + (k < 0 ? " —" : " " + r[5][k][0]);
+      if (k >= 0) { ctx.fillStyle = r[5][k][0]; ctx.fillRect(x, y + 128, 20, 20); }
+      ctx.fillStyle = k < 0 ? ink3 : ink2;
+      ctx.fillText(t, x + (k < 0 ? 0 : 30), y + 146);
+      x += (k < 0 ? 0 : 30) + ctx.measureText(t).width + 44;
+    });
+    ctx.fillStyle = ink2;
+    ctx.fillText(fpVerdict(r), m, y + 196);
+    ctx.textAlign = "center";
+    ctx.fillText("楠萍 · 风光 / 航拍 · 广东肇庆 · nanping.kdns.fr", W / 2, H - 70);
+  };
+  function initFingerprint(sig) {
+    var rootEl = $("[data-fp]");
+    if (!rootEl) return;
+    try {
+      var strip = $("[data-fp-strip]", rootEl), dataEl = $("#fp-data");
+      var rows = dataEl ? JSON.parse(dataEl.textContent) : [];
+      var cells = strip ? $$("[data-fp-cell]", strip) : [];
+      if (!strip || !rows.length || rows.length !== cells.length) return;
+      var cats = (strip.getAttribute("data-fp-cats") || "").split("|");
+      var fpImg = $("[data-fp-img]", rootEl), fpNum = $("[data-fp-num]", rootEl), fpCap = $("[data-fp-cap]", rootEl);
+      var fpPal = $("[data-fp-pal]", rootEl), fpRoles = $("[data-fp-roles]", rootEl);
+      var fpBar = $("[data-fp-bar]", rootEl), fpVer = $("[data-fp-verdict]", rootEl);
+      var legend = $("[data-fp-legend]", rootEl), tools = $("[data-fp-sort]", rootEl);
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var cur = 0, seq = 0;
+
+      /* 换到第 i 张:文字立刻换,图片等新图加载完再淡入(没换过图就不动它) */
+      var show = function (i) {
+        i = Math.max(0, Math.min(rows.length - 1, i));
+        cur = i;
+        var r = rows[i], n = ++seq;
+        if (fpImg.getAttribute("data-slug") !== r[0]) {
+          fpImg.classList.add("is-loading");
+          var next = new Image(), set = "/img/p/" + r[0] + "-800.webp 800w, /img/p/" + r[0] + "-1400.webp 1400w";
+          next.onload = function () {
+            if (n !== seq) return;
+            fpImg.srcset = set;
+            fpImg.src = next.currentSrc || next.src;
+            fpImg.alt = cells[i].getAttribute("data-alt") || "";
+            fpImg.setAttribute("data-slug", r[0]);
+            fpImg.classList.remove("is-loading");
+          };
+          next.onerror = function () { if (n === seq) fpImg.classList.remove("is-loading"); };
+          next.srcset = set; next.sizes = fpImg.sizes;
+          next.src = "/img/p/" + r[0] + "-800.webp";
+        }
+        fpNum.textContent = r[1];
+        fpCap.textContent = r[2] + (r[3] ? " · " + r[3] : "");
+        fpPal.innerHTML = r[5].map(function (c) { return '<i style="flex:' + c[1] + ' 1 0;background:' + c[0] + '"></i>'; }).join("");
+        fpRoles.innerHTML = r[6].map(function (k, j) {
+          return k < 0 ? "<li>" + FP_ROLES[j] + "：没有明显的点缀色</li>"
+            : "<li><i style=\"background:" + r[5][k][0] + "\"></i>" + FP_ROLES[j] + " <code>" + r[5][k][0] + "</code></li>";
+        }).join("");
+        fpBar.innerHTML = r[4].map(function (v, j) {
+          return '<i class="fp__z fp__z--' + FP_ZONES[j][0] + '" style="width:' + v + '%">' + FP_ZONES[j][1] + " " + v + "%</i>";
+        }).join("");
+        /* 窄色块里放不下“亮部 9%”就只留百分比,再放不下就不写(顺序固定:亮 → 中 → 暗) */
+        Array.prototype.forEach.call(fpBar.children, function (el) {
+          if (el.scrollWidth > el.clientWidth) el.textContent = el.textContent.replace(/^[^ ]+ /, "");
+          if (el.scrollWidth > el.clientWidth) el.textContent = "";
+        });
+        fpVer.textContent = fpVerdict(r);
+      };
+
+      /* 重排色带:只改 DOM 顺序,灯箱的上一张 / 下一张跟着这个顺序走 */
+      var hueOf = function (k) { return rows[k][7] < 0 ? 999 : rows[k][7]; };
+      var order = {
+        index: function (a, b) { return a - b; },
+        cat: function (a, b) { return cats.indexOf(rows[a][2]) - cats.indexOf(rows[b][2]) || a - b; },
+        hue: function (a, b) { return hueOf(a) - hueOf(b) || rows[a][8] - rows[b][8]; },
+        lum: function (a, b) { return rows[a][8] - rows[b][8]; }
+      };
+      var legends = { hue: "按色相角排:红 → 橙 → 黄 → 绿 → 青 → 蓝 → 紫 → 品红 → 中性色", lum: "由暗到亮" };
+      var applySort = function (mode) {
+        if (!order[mode]) return;
+        var state = hasFlip && !reduce.matches && window.Flip ? Flip.getState(cells) : null;
+        cells.map(function (_, k) { return k; }).sort(order[mode]).forEach(function (k) { strip.appendChild(cells[k]); });
+        $$("button[data-fp-sort]", rootEl).forEach(function (b) {
+          var on = b.getAttribute("data-fp-sort") === mode;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        if (legend) {
+          if (mode === "index") legend.textContent = "01 — " + pad(rows.length) + " · 与作品集编号一致";
+          else if (mode === "cat") legend.textContent = cats.filter(function (c) {
+            return rows.some(function (r) { return r[2] === c; });
+          }).map(function (c) { return c + " " + rows.filter(function (r) { return r[2] === c; }).length; }).join(" · ");
+          else legend.textContent = legends[mode];
+        }
+        if (state) { try { Flip.from(state, { targets: cells, duration: .7, ease: "power3.inOut", simple: true }); } catch (e) {} }
+      };
+      if (tools) {
+        tools.addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-fp-sort]");
+          if (b) applySort(b.getAttribute("data-fp-sort"));
+        }, { signal: sig });
+        tools.classList.add("is-ready");
+      }
+
+      /* 色带上的操作:鼠标 = 悬停出预览、停一下下面的体检就换成这张、点一下看大图;
+         触屏一格只有几像素宽,点不准,点一下只换到下面的体检,看大图用面板里的按钮 */
+      var coarse = window.matchMedia("(pointer: coarse)").matches, tipImg, tipCap, rest = 0;
+      var hide = function () { clearTimeout(rest); if (fpTip) fpTip.classList.remove("is-on"); };
+      if (!coarse) {
+        fpTip = document.createElement("div");
+        fpTip.className = "fp__tip";
+        fpTip.setAttribute("aria-hidden", "true");
+        fpTip.innerHTML = "<img alt=\"\"><span></span>";
+        document.body.appendChild(fpTip);
+        tipImg = $("img", fpTip); tipCap = $("span", fpTip);
+        window.addEventListener("scroll", hide, { passive: true, signal: sig });
+      }
+      strip.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || !fpTip) return;
+        var a = e.target.closest("[data-fp-cell]");
+        if (!a) { hide(); return; }
+        var i = +a.getAttribute("data-i"), r = rows[i];
+        if (fpTip.getAttribute("data-i") !== String(i)) {
+          fpTip.setAttribute("data-i", String(i));
+          tipImg.srcset = "/img/p/" + r[0] + "-800.webp 800w, /img/p/" + r[0] + "-1400.webp 1400w";   /* 与体检面板同一档,命中同一个缓存 */
+          tipImg.sizes = "280px";
+          tipImg.src = "/img/p/" + r[0] + "-800.webp";
+          tipCap.textContent = r[1] + " · " + r[2] + (r[3] ? " · " + r[3] : "");
+        }
+        var w = fpTip.offsetWidth, h = fpTip.offsetHeight;
+        var x = Math.max(12, Math.min(e.clientX - w / 2, document.documentElement.clientWidth - w - 12));
+        var y = e.clientY - h - 22 < 12 ? e.clientY + 24 : e.clientY - h - 22;
+        fpTip.style.transform = "translate(" + Math.round(x) + "px," + Math.round(y) + "px)";
+        fpTip.classList.add("is-on");
+        clearTimeout(rest);
+        rest = setTimeout(function () { show(i); }, 160);
+      }, { signal: sig });
+      strip.addEventListener("pointerleave", hide, { signal: sig });
+      strip.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-fp-cell]");
+        if (!a) return;
+        show(+a.getAttribute("data-i"));
+        if (!coarse) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }, { signal: sig });
+
+      var step = function (d) { show((cur + d + rows.length) % rows.length); };
+      $("[data-fp-prev]", rootEl).addEventListener("click", function () { step(-1); }, { signal: sig });
+      $("[data-fp-next]", rootEl).addEventListener("click", function () { step(1); }, { signal: sig });
+      $("[data-fp-rand]", rootEl).addEventListener("click", function () {
+        var i = cur;
+        while (i === cur) i = Math.floor(Math.random() * rows.length);
+        show(i);
+      }, { signal: sig });
+      $("[data-fp-open]", rootEl).addEventListener("click", function () { if (lbOpenHook) lbOpenHook(cells[cur]); }, { signal: sig });
+      $("[data-fp-save]", rootEl).addEventListener("click", function () {
+        var r = rows[cur], cell = cells[cur], btn = this;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        fpLoadBig(r[0], function (img) {
+          btn.disabled = false;
+          if (!img) return;
+          if (!fpCv) fpCv = document.createElement("canvas");
+          fpCard(fpCv, img, r, { date: cell.getAttribute("data-date") || "", model: cell.getAttribute("data-model") || "" });
+          fpCv.toBlob(function (blob) {
+            if (!blob) return;
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "nanping-fingerprint-" + r[1] + ".jpg";
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          }, "image/jpeg", 0.92);
+        });
+      }, { signal: sig });
+    } catch (e) { console.error("[site] fingerprint", e); }
+  }
+
   /* 图片加载完淡入(模糊占位在容器背景上;JS 不可用时图片直接显示) */
   function initImgFade(sig) {
     $$("img[loading='lazy']").forEach(function (im) {
@@ -866,6 +1141,8 @@
     initImgFade(sig);
     initPortfolio(sig);
     initLightbox(sig);
+    initRecipeTools(sig);
+    initFingerprint(sig);
     initVideos();
     initForm(sig);
     bindFullPlayer(sig);

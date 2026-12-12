@@ -7,6 +7,8 @@
   Cache-Control: public, max-age=2592000
 /img/films/*
   Cache-Control: public, max-age=2592000
+/img/recipe/*
+  Cache-Control: public, max-age=2592000
 /img/rejects/*
   Cache-Control: public, max-age=2592000
 /img/music-covers/*

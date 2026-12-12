@@ -4,6 +4,7 @@
 所有页面(index、portfolio、其余 7 页)都由它拼出来,保证 9 页的导航、页脚、meta 完全一致。
 被 tools/build_pages.py 与 tools/build_portfolio.py import;不要在这里写页面正文。
 """
+import hashlib
 import json
 import os
 
@@ -51,6 +52,21 @@ def url(slug, size):
 
 def srcset(slug):
     return f"{url(slug, 800)} 800w, {url(slug, 1400)} 1400w, {url(slug, 2200)} 2200w"
+
+
+def asset(path):
+    """带版本号的站内资源地址:版本号取文件内容哈希的前 8 位,内容一变地址就变,
+    /assets/ 的一小时浏览器缓存自动失效,不会出现“新页面配旧样式”。"""
+    with open(os.path.join(WEB, path.lstrip("/").replace("/", os.sep)), "rb") as f:
+        return f"{path}?v={hashlib.md5(f.read()).hexdigest()[:8]}"
+
+
+# 中文标题衬线:只接管汉字与中文标点,拉丁字母/数字落到 TWKLausanne。
+# 子集字体随文案变化,地址带内容版本号(asset()):/font/ 在 Cloudflare 上是一年的强缓存(边缘也会缓存),
+# 不带版本号的话部署了新字体,自定义域名上照样发旧字体(2026-12-12 实测遇到过)。
+SERIF = "/font/serif-sc-400.woff2"
+FONT_FACE = ('@font-face{font-family:"NPSerif";src:url("{url}") format("woff2");font-weight:400;font-style:normal;'
+             'font-display:swap;unicode-range:U+2E80-303F,U+3040-33FF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+2014,U+2026}')
 
 
 def lqip_style(slug, kind="p"):
@@ -170,6 +186,7 @@ def hero(slug, alt, title_html, eyebrow, aside_html, title_id="hero-title", shor
 def page(title, desc, path, og, body, preload_slug=None, noindex=False, html_class=""):
     active = path if path in [h for h, _ in NAV] else ""
     robots = '  <meta name="robots" content="noindex, nofollow">\n' if noindex else ""
+    serif = asset(SERIF)
     preload = ""
     if preload_slug:
         preload = (f'  <link rel="preload" as="image" fetchpriority="high"\n'
@@ -200,15 +217,16 @@ def page(title, desc, path, og, body, preload_slug=None, noindex=False, html_cla
   <meta name="twitter:image" content="{SITE}{og}">
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
   <!-- 首屏关键资源:主图与中文标题字体 -->
-{preload}  <link rel="preload" as="font" type="font/woff2" href="/font/serif-sc-400.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+{preload}  <link rel="preload" as="font" type="font/woff2" href="{serif}" crossorigin>
+  <link rel="stylesheet" href="{asset('/assets/site.css')}">
+  <style>{FONT_FACE.replace("{url}", serif)}</style>
   <!-- 动画库全部本地自托管,不依赖外部 CDN -->
   <script src="/vendor/gsap.min.js" defer></script>
   <script src="/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/vendor/SplitText.min.js" defer></script>
   <script src="/vendor/Flip.min.js" defer></script>
   <script src="/vendor/lenis.min.js" defer></script>
-  <script src="/assets/site.js" defer></script>
+  <script src="{asset('/assets/site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
