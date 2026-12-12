@@ -7,8 +7,8 @@
 """
 import json, os, subprocess, sys, urllib.parse
 
-BASE = "https://funny-trifle-45b2fc.netlify.app"
-WEB = r"E:\wed\web"
+BASE = "https://nanping.kdns.fr"  # 现行站点;mp3 不入库,从这里拉回
+WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
 
 
 def remote_len(url):
