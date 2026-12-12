@@ -236,6 +236,7 @@ def page(title, desc, path, og, body, preload_slug=None, noindex=False, html_cla
 </main>
 
 {footer()}
+<a class="totop" href="#main" data-totop><span class="totop__arrow" aria-hidden="true">↑</span><span class="totop__text">回到顶部</span></a>
 </body>
 </html>
 """

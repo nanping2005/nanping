@@ -479,7 +479,7 @@ RECIPE_MORE = {
                more=[
                    ("先分亮度，再分颜色", "把画面去色看一眼：如果亮、中、暗三档挤在一起，说明层次没拉开。先让亮度有对比，再谈色彩。"),
                    ("给颜色分角色", "主色负责气氛，占大面积；辅助色压住次级层次；点缀色只给视觉焦点，面积越小越显眼。"),
-                   ("拆的是单个画面", "下面是从三幕各一张剧照里直接取样的 5 个主色，色块的宽度就是它在画面里的占比。第一张的暗部是近黑加灰蓝；第二张的白与灰落在人物身上，背景是深浅两级的棕色；第三张大半是米色、卡其这类低饱和的中间调，黑发是暗部，饱和的红只在嘴唇上——占比极小，反而最抢眼。同一部片换一个场景，配比就完全不同。"),
+                   ("拆的是单个画面", "下面是从三幕各一张剧照里直接取样的 5 个主色，色块的宽度就是它在画面里的占比。第一张的暗部是近黑加灰蓝；第二张的白与灰落在人物身上，背景是近黑和深浅两级的棕色；第三张大半是米色、卡其这类低饱和的中间调，黑发是暗部，饱和的红只在嘴唇上——占比极小，反而最抢眼。同一部片换一个场景，配比就完全不同。"),
                    ("看示波器，别只看眼睛", "调色时打开波形图和矢量示波器：亮度挤在哪一档、颜色偏向哪个色相，比肉眼判断更可靠。"),
                ]),
     "04": dict(kind="ratio", img="cinema-seats", alt="老影院里成排的红色座椅", subject="老影院里的红色座椅",
@@ -645,7 +645,7 @@ def fingerprint_sec():
     w, h = S.dims(slug0)
     pal, roles, zones = fp_marks(FP["photos"][slug0])
     n = len(rows)
-    avg = [round(sum(r[4][k] for r in rows) / n) for k in range(3)]
+    avg = [int(sum(r[4][k] for r in rows) / n + 0.5) for k in range(3)]     # 四舍五入(逢 .5 进位),同 build_fingerprint.py
     big = ("亮部", "中间调", "暗部")[avg.index(max(avg))]
     cells = ""
     for i, p in enumerate(photos, 1):
@@ -700,6 +700,163 @@ def fingerprint_sec():
 """
 
 
+# ───────────────────────── 电影感:色彩图谱 / 静帧墙 / 照片体检 / 调色台 ─────────────────────────
+# 这四块在这里只生成标题、说明和外壳;圆点、格子、结果都由 site.js 按 fp-data 和访客的操作在浏览器里生成,
+# 没有 JS 时整块隐藏、只留一句提示(数据本身在「作品指纹」的色带里仍然看得到)。
+CM_AXIS = 88         # 色相轴占图谱宽度的百分比,其余留给中性色
+CM_LABELS = ("红", "橙", "黄", "绿", "青", "蓝", "紫", "品红", "中性")
+SORT_MODES = (("index", "编号"), ("cat", "分类"), ("hue", "色相"), ("lum", "明度"))
+JS_NOTE = '<p class="js-note">这个模块需要浏览器启用 JavaScript。</p>'
+GR_PRESET_NAMES = (("flat", "原片"), ("cine", "电影感"), ("teal", "青橙"), ("warm", "暖调"), ("mono", "黑白"))
+GR_SLIDERS = (       # (参数名, 标签, 最小, 最大, 单位);每个预设的数值在 site.js 的 GR_PRESETS 里
+    ("temp", "白平衡", -100, 100, ""), ("lut", "LUT 强度", 0, 100, "%"), ("lift", "暗部抬升", 0, 15, ""),
+    ("shoulder", "高光压缩", 0, 100, ""), ("contrast", "对比", 70, 130, ""), ("sat", "饱和", 0, 150, "%"),
+    ("grain", "颗粒", 0, 100, ""), ("vig", "暗角", 0, 100, ""))
+
+
+def cm_label_pos():
+    """色相轴上各个名称的中心(占图谱宽度的百分比)。轴从 345° 起排(与 site.js 的 fpHueKey 同一个换算),红色(345°–15°)不会被切成两段。"""
+    bands = ((345, 375, "红"), (15, 45, "橙"), (45, 70, "黄"), (70, 165, "绿"),
+             (165, 195, "青"), (195, 255, "蓝"), (255, 300, "紫"), (300, 345, "品红"))
+    pos = {name: ((lo - 345) % 360 + (hi - lo) / 2) / 360 * CM_AXIS for lo, hi, name in bands}
+    pos["中性"] = CM_AXIS + (100 - CM_AXIS) / 2
+    return pos
+
+
+def sort_buttons():
+    return "".join(f'<button type="button" class="filter" data-sort="{m}" aria-pressed="{"true" if k == 0 else "false"}">{t}</button>'
+                   for k, (m, t) in enumerate(SORT_MODES))
+
+
+def module_head(eyebrow, title, hid, hint, touch=None):
+    """四个模块的小标题。hint 是给鼠标设备的提示;触屏没有悬停,给了 touch 就换成那句(窄屏规则同 .fp__head:标题和提示上下排)"""
+    if touch:
+        hint = f'<span class="fp__hint-mouse">{hint}</span><span class="fp__hint-touch">{touch}</span>'
+    return (f'      <header class="sec-head fp__head">\n'
+            f'        <div><p class="eyebrow">{eyebrow}</p><h2 class="sec-title" id="{hid}">{title}</h2></div>\n'
+            f'        <p class="sound__hint">{hint}</p>\n'
+            '      </header>\n')
+
+
+def colormap_sec():
+    n = len(FP["photos"])
+    neutral = sum(1 for v in FP["photos"].values() if v["hue"] < 0)
+    pos = cm_label_pos()
+    labels = "".join(f'<i style="left:{pos[name]:.1f}%">{name}</i>' for name in CM_LABELS)
+    cats = "".join(f'<button type="button" class="filter" data-cm-cat="{c}" aria-pressed="{"true" if k == 0 else "false"}">{c}</button>'
+                   for k, c in enumerate(("全部",) + FP_CATS))
+    return f"""  <!-- ═══ 色彩图谱:横轴色相、纵轴明度,每一点是一张作品(圆点由 site.js 生成) ═══ -->
+  <section class="section" id="colormap" aria-labelledby="cm-title" data-cm>
+    <div class="wrap">
+{module_head("图谱 / Color Map", "色彩图谱", "cm-title", "横轴是色相，纵轴是明度 · 悬停预览，点开看大图", "横轴是色相，纵轴是明度 · 轻点看大图")}      <p class="fp__intro">把 {n} 张作品按主色的色相和整张的平均亮度摆到一张图上。点挤在哪一片，整组作品的用色就偏向哪；落在同一片的，就是看起来像“一家人”的作品。主色和辅助色都接近灰的 {neutral} 张没有色相，排在最右边的“中性”区。按分类高亮，能看到不同题材各自待在什么地方。</p>
+      <div class="filters" data-cm-cats role="group" aria-label="按分类高亮">{cats}</div>
+      <div class="cm">
+        <div class="cm__y" aria-hidden="true"><span>亮</span><span>暗</span></div>
+        <div class="cm__plot" data-cm-plot></div>
+        <div class="cm__x" aria-hidden="true">{labels}</div>
+      </div>
+      <p class="fp__legend" data-cm-legend aria-live="polite"></p>
+      {JS_NOTE}
+    </div>
+  </section>
+"""
+
+
+def wall_sec():
+    n = len(FP["photos"])
+    return f"""  <!-- ═══ 静帧墙:每张作品一格,可按 编号 / 分类 / 色相 / 明度 重排(格子由 site.js 生成) ═══ -->
+  <section class="section" id="wall" aria-labelledby="wall-title" data-wall>
+    <div class="wrap">
+{module_head("静帧 / Frames", "静帧墙", "wall-title", "一格一张 · 悬停看编号，点开看大图", "一格一张 · 轻点看大图")}      <div class="filters" data-wall-sort role="group" aria-label="静帧墙的排列方式">{sort_buttons()}</div>
+      <div class="wall" data-wall-grid data-fp-cats="{'|'.join(FP_CATS)}"></div>
+      <p class="fp__legend" data-wall-legend>01 — {n:02d} · 与作品集编号一致</p>
+      {JS_NOTE}
+    </div>
+  </section>
+"""
+
+
+def checkup_sec():
+    return f"""  <!-- ═══ 给我的照片体检:访客的照片只在浏览器里算取色与亮度三分,不上传 ═══ -->
+  <section class="section" id="checkup" aria-labelledby="ck-title" data-ck>
+    <div class="wrap">
+{module_head("体检 / Check-up", "给我的照片体检", "ck-title", "和上面用的是同一套规则")}      <p class="fp__intro">把你自己的一张照片拖进来，页面按同样的规则算出取色、亮度三分和一句描述，也能下载成指纹卡。照片只在你的浏览器里处理，不会上传，也不会保存。手边没有合适的照片，可以先用站内的一张作品试试。</p>
+      <div class="ck" data-ck-root>
+        <label class="ck__drop" data-ck-drop>
+          <input type="file" accept="image/*" data-ck-file>
+          <p class="ck__big">把照片拖到这里，或点击选择</p>
+          <p class="ck__small">JPG / PNG / WebP · 不上传、不保存</p>
+        </label>
+        <button type="button" class="ck__try" data-ck-try>先用站内的一张作品试试</button>
+        <div class="ck__result" data-ck-result hidden>
+          <figure class="fp__fig ck__fig">
+            <div class="fp__img"><img data-ck-img alt="你的照片"></div>
+            <div class="ck__strip" aria-hidden="true"><img data-ck-strip alt=""></div>
+            <figcaption><span data-ck-cap>你的照片</span></figcaption>
+          </figure>
+          <div class="fp__data">
+            <p class="fp__label">取色 · 色块宽度是它在画面里的占比</p>
+            <div class="fp__pal" data-ck-pal></div>
+            <ul class="fp__roles" data-ck-roles></ul>
+            <p class="fp__label">亮度三等分 · 两条刻度线是配方 03 的参考配比 60 / 30 / 10</p>
+            <div class="fp__bar" data-ck-bar></div>
+            <p class="fp__verdict" data-ck-verdict></p>
+            <div class="fp__actions">
+              <button type="button" data-ck-save>下载指纹卡</button>
+              <button type="button" data-ck-again>换一张</button>
+            </div>
+          </div>
+        </div>
+        <p class="ck__msg" data-ck-msg role="status"></p>
+      </div>
+      {JS_NOTE}
+    </div>
+  </section>
+"""
+
+
+def grader_sec():
+    presets = "".join(f'<button type="button" class="filter" data-gr-preset="{key}" aria-pressed="{"true" if key == "cine" else "false"}">{name}</button>'
+                      for key, name in GR_PRESET_NAMES)
+    sliders = "".join(
+        f'<label class="slider"><span>{label}</span><input type="range" min="{lo}" max="{hi}" step="1" value="0" data-gr-k="{key}">'
+        f'<output data-gr-out="{key}"></output></label>' for key, label, lo, hi, unit in GR_SLIDERS)
+    return f"""  <!-- ═══ 电影感调色台:在站内作品上现场试配方里的手段,全在浏览器里完成 ═══ -->
+  <section class="section" id="grader" aria-labelledby="gr-title" data-gr>
+    <div class="wrap">
+{module_head("调色台 / Grader", "电影感调色台", "gr-title", "在站内的作品上试配方里的手段")}      <p class="fp__intro">选一张作品，拖一拖滑杆，把上面几条配方里的事现场做一遍：先定白平衡，把 LUT 压到一半左右的强度，抬起暗部、压住高光，最后加颗粒和暗角。在图上左右拖动，可以对比调整前的样子；想回到没调过的原图，点预设里的“原片”。调好的可以下载。</p>
+      <div class="gr">
+        <div class="gr__stage">
+          <div class="gr__frame" data-gr-frame>
+            <canvas data-gr-canvas width="800" height="533"></canvas>
+            <div class="wipe__before" data-gr-orig aria-hidden="true"><img data-gr-img alt=""></div>
+            <input class="wipe__range" type="range" min="0" max="100" step="1" value="0" aria-label="拖动对比原片" data-gr-wipe>
+            <span class="wipe__tag wipe__tag--l">原片</span><span class="wipe__tag wipe__tag--r">调色后</span>
+          </div>
+          <div class="gr__pick" data-gr-pick aria-label="换一张作品"></div>
+        </div>
+        <div class="gr__panel">
+          <p class="fp__label">预设</p>
+          <div class="gr__presets" data-gr-presets role="group" aria-label="预设">{presets}</div>
+          <div class="gr__sliders">{sliders}</div>
+          <div class="gr__row"><span>画幅</span>
+            <button type="button" class="filter" data-gr-ratio="0" aria-pressed="true">不加</button>
+            <button type="button" class="filter" data-gr-ratio="1.7778" aria-pressed="false">16:9</button>
+            <button type="button" class="filter" data-gr-ratio="2.39" aria-pressed="false">2.39:1</button>
+          </div>
+          <div class="fp__actions">
+            <button type="button" data-gr-rand>换一张作品</button>
+            <button type="button" data-gr-save>下载成图</button>
+          </div>
+        </div>
+      </div>
+      <p class="fp__note">这里的“LUT”是一个简化的青橙分离调色（暗部偏青、亮部偏暖），不是真正的 .cube 文件；颗粒、暗角和画幅裁切都是现算的。调色只在这台设备的浏览器里完成，下载的是 1400 宽的 JPG，颗粒缩图后会变淡。</p>
+      {JS_NOTE}
+    </div>
+  </section>
+"""
+
+
 # 更多片单:每部一张真实剧照(剧照版权归各自片方,仅作色彩与光线分析引用)
 FILMS = [
     ("itmfl", "2000 · 王家卫 / 杜可风 · 李屏宾", "花样年华",
@@ -718,7 +875,7 @@ def build_cinema():
     hero = S.hero(
         "karst-night", alt_of("karst-night"), "电影感",
         '楠萍<i aria-hidden="true"></i>Cinematic Aesthetics · 从银幕到取景器',
-        '<p class="hero__note" data-hero-el>《小姐》色彩拆解<br>六个摄影配方<br>作品指纹</p>',
+        '<p class="hero__note" data-hero-el>《小姐》色彩拆解<br>六个摄影配方<br>作品指纹 · 色彩图谱<br>静帧墙 · 体检 · 调色台</p>',
     )
     intro = """  <!-- ═══ 引言 ═══ -->
   <section class="section" aria-labelledby="cinema-intro">
@@ -796,7 +953,8 @@ def build_cinema():
     </div>
   </section>
 """
-    body = hero + intro + chapters + films_sec + recipe_sec + fingerprint_sec() + sound + cta()
+    body = (hero + intro + chapters + films_sec + recipe_sec + fingerprint_sec() + colormap_sec() + wall_sec()
+            + checkup_sec() + grader_sec() + sound + cta())
     return S.page("电影感 — 楠萍 | 风光与航拍摄影",
                   "从电影中学习光与影的语言：色彩叙事、镜头选择与调色配方的拆解笔记。",
                   "/cinema", "/img/og/og-cinema.jpg", body, preload_slug="karst-night")

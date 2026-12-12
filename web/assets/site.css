@@ -662,3 +662,103 @@ html:not(.js) .fp__actions{display:none}                                       /
 @media (max-width:900px){.fp__panel{grid-template-columns:1fr}.fp__strip{gap:0}}
 @media (max-width:640px){.fp__tip{display:none}.fp__head{flex-direction:column;align-items:flex-start;gap:10px}.fp__head .eyebrow{white-space:nowrap}}
 
+/* ══════════════════════════════════════════════════════════════════════
+   v7 · 回到顶部(全站)+ 电影感页的四个模块:色彩图谱 / 静帧墙 / 照片体检 / 调色台(2026-12-12)
+   四个模块的内容由 site.js 在浏览器里生成;没有 JS 时整块隐藏,只留一句提示。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 回到顶部:左下角(右下角是迷你播放器),滚过一屏才出现;无 JS 时整个不显示 ── */
+.totop{position:fixed;left:var(--gutter);bottom:24px;z-index:44;display:inline-flex;align-items:center;gap:.5em;height:44px;padding:0 18px 0 14px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(var(--shade),.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:.8125rem;letter-spacing:.12em;color:var(--ink-2);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s,color .3s,border-color .3s}
+.totop.is-on{opacity:1;visibility:visible;transform:none}
+.totop:hover{color:var(--ink);border-color:var(--ink-3)}
+.totop__arrow{font-size:1rem;line-height:1}
+html:not(.js) .totop,.menu.is-open ~ .totop{display:none}
+@media (max-width:600px){.totop{left:12px;bottom:12px;width:44px;padding:0;justify-content:center}.totop__text{display:none}}
+
+.js-note{display:none;margin:14px 0 0;font-size:.8125rem;color:var(--ink-3)}
+html:not(.js) .js-note{display:block}
+html:not(.js) .cm,html:not(.js) [data-cm-cats],html:not(.js) [data-cm-legend],html:not(.js) .wall,html:not(.js) [data-wall-sort],html:not(.js) [data-wall-legend],
+html:not(.js) [data-ck-root],html:not(.js) .gr{display:none}
+
+/* ── 色彩图谱:横轴色相(从 345° 起排,最右 12% 是中性色区),纵轴明度;每一点是一张作品 ── */
+.cm{display:grid;grid-template-columns:28px minmax(0,1fr);margin-top:clamp(8px,1.6vw,20px)}
+.cm__y{position:relative;font-size:.6875rem;letter-spacing:.12em;color:var(--ink-3)}
+.cm__y span{position:absolute;left:0}
+.cm__y span:first-child{top:6px}
+.cm__y span:last-child{bottom:6px}
+.cm__plot{--dot:clamp(22px,3.2vw,46px);position:relative;height:clamp(300px,42vw,520px);border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 25%;touch-action:pan-y}
+.cm__plot::before{content:"";position:absolute;top:0;bottom:0;left:88%;border-left:1px dashed var(--ink-3)}       /* 右边 12%:中性色区 */
+.cm__plot::after{content:"";position:absolute;top:0;bottom:0;left:88%;right:0;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}
+.cm__dot{position:absolute;bottom:var(--y);left:var(--x);z-index:1;width:var(--dot);height:var(--dot);margin:0 0 calc(var(--dot) / -2) 0;padding:0;
+  transform:translateX(-50%);border:2px solid var(--bg);border-radius:50%;overflow:hidden;background:var(--bg-2);box-shadow:0 2px 8px rgba(0,0,0,.2);
+  cursor:pointer;transition:transform .2s var(--ease),opacity .25s,box-shadow .2s}
+.cm__dot img{width:100%;height:100%;object-fit:cover}
+.cm__dot:hover,.cm__dot:focus-visible{z-index:6;transform:translateX(-50%) scale(1.3);box-shadow:0 6px 18px rgba(0,0,0,.32)}
+.cm__plot.is-filtered .cm__dot.is-dim{opacity:.14}
+.cm__x{grid-column:2;position:relative;height:12px;margin-top:12px;border-radius:4px;background-repeat:no-repeat;background-size:88% 100%;
+  background-image:linear-gradient(to right,hsl(345 72% 54%),hsl(405 72% 54%),hsl(435 62% 50%),hsl(465 55% 46%),hsl(525 55% 48%),hsl(555 72% 54%),hsl(585 65% 58%),hsl(645 70% 54%),hsl(705 72% 54%))}
+.cm__x::after{content:"";position:absolute;top:0;bottom:0;left:88%;right:0;border:1px dashed var(--ink-3);border-radius:4px}
+.cm__x i{position:absolute;top:calc(100% + 7px);transform:translateX(-50%);font-style:normal;font-size:.75rem;letter-spacing:.1em;color:var(--ink-2);white-space:nowrap}
+.cm + .fp__legend{margin-top:36px}
+
+/* ── 静帧墙:每张作品一格,可按 编号 / 分类 / 色相 / 明度 重排 ── */
+.wall{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.wall__cell{position:relative;display:block;aspect-ratio:3/2;min-width:0;padding:0;overflow:hidden;background:var(--bg-2);cursor:pointer}
+.wall__cell img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.wall__cell:hover img,.wall__cell:focus-visible img{transform:scale(1.07)}
+.wall__cell span{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 6px;font-size:.6875rem;letter-spacing:.04em;line-height:1.5;color:#f4f0e9;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(to top,rgba(12,11,10,.78),rgba(12,11,10,0));opacity:0;transition:opacity .25s}
+.wall__cell span b{margin-right:.5em;font-weight:500;color:#d6a35c}
+.wall__cell:hover span,.wall__cell:focus-visible span{opacity:1}
+@media (max-width:1100px){.wall{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:900px){.wall{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ── 给我的照片体检:拖放区 → 结果(与作品指纹的体检面板同一套样式) ── */
+.ck__drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:clamp(200px,26vw,300px);
+  border:1px dashed var(--ink-3);border-radius:14px;text-align:center;cursor:pointer;transition:border-color .25s,background .25s}
+.ck__drop:hover,.ck__drop.is-over{border-color:var(--accent);background:var(--bg-2)}
+.ck__drop:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+.ck__drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ck__big{font-family:var(--ff-serif);font-size:clamp(1.15rem,2vw,1.5rem);color:var(--ink);margin:0}
+.ck__small{font-size:.8125rem;color:var(--ink-3);margin:0}
+.ck__try{margin:14px auto 0;padding:.5em 1.2em;border:1px solid var(--line);border-radius:999px;font-size:.875rem;letter-spacing:.06em;color:var(--ink-2);
+  display:block;transition:border-color .25s,color .25s,background .25s}
+.ck__try:hover{border-color:var(--ink-2);color:var(--ink)}
+.ck__drop[hidden],.ck__try[hidden],.ck__result[hidden]{display:none}
+.ck__result{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+/* 访客的照片什么比例都有(竖构图的手机照、全景):按原比例整张显示、不裁;最高到视口的 62%,宽度跟着比例走 */
+.ck__fig .fp__img{aspect-ratio:auto;display:flex;justify-content:center;background:none}
+.ck__fig .fp__img img{width:auto;height:auto;max-width:100%;max-height:min(62vh,640px)}
+.ck__strip{height:30px;margin-top:8px;overflow:hidden;background:var(--bg-2)}
+.ck__strip img{width:100%;height:100%;object-fit:fill}                                /* 同一张照片压成的“指纹条” */
+.ck__msg{margin:14px 0 0;min-height:1.6em;font-size:.9375rem;color:var(--ink-2)}
+@media (max-width:900px){.ck__result{grid-template-columns:1fr}}
+
+/* ── 电影感调色台:左边原片 / 调色后对比(复用 .wipe__*),右边预设 + 滑杆 ── */
+.gr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+.gr__stage{min-width:0}
+.gr__frame{--x:0%;position:relative;display:block;width:100%;line-height:0;background:var(--bg-2)}   /* 宽度由 site.js 按画框比例定(选了画幅就是画幅的比例):最宽到栏宽,最高到视口的 70% */
+.gr__frame canvas{display:block;width:100%;height:auto}
+.gr__frame .wipe__before img{width:100%;height:100%;object-fit:cover}       /* 选了画幅时和画布一样居中裁 */
+.gr__pick{position:relative;display:flex;gap:6px;margin-top:16px;padding-bottom:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.gr__pick button{flex:0 0 auto;width:50px;height:50px;padding:0;border:2px solid transparent;border-radius:50%;overflow:hidden;opacity:.66;cursor:pointer;
+  transition:opacity .2s,border-color .2s}
+.gr__pick button img{width:100%;height:100%;object-fit:cover}
+.gr__pick button:hover{opacity:1}
+.gr__pick button.is-active{border-color:var(--accent);opacity:1}
+.gr__presets{display:none;flex-wrap:wrap;gap:10px}
+.gr__presets.is-ready{display:flex}
+.gr__sliders{margin-top:6px;border-top:1px solid var(--line)}
+.slider{display:grid;grid-template-columns:4.8em minmax(0,1fr) 3.6em;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);
+  font-size:.875rem;color:var(--ink-2);cursor:pointer}
+.slider input{width:100%;margin:0;accent-color:var(--ink);cursor:pointer}
+.slider output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.gr__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px;font-size:.875rem;color:var(--ink-2)}
+.gr__row .filter{padding:.4em 1em;font-size:.8125rem}
+@media (max-width:900px){.gr{grid-template-columns:1fr}}
+

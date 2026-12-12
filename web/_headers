@@ -9,6 +9,8 @@
   Cache-Control: public, max-age=2592000
 /img/recipe/*
   Cache-Control: public, max-age=2592000
+/img/t/*
+  Cache-Control: public, max-age=2592000
 /img/rejects/*
   Cache-Control: public, max-age=2592000
 /img/music-covers/*
