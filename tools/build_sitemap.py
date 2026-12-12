@@ -17,7 +17,7 @@ import site_shell as S  # noqa: E402
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 # 不含 /rejects(彩蛋页,带 noindex)
-PAGES = ["/", "/portfolio", "/about", "/services", "/blog", "/cinema", "/equipment", "/tips", "/contact"]
+PAGES = ["/", "/portfolio", "/about", "/services", "/blog", "/cinema", "/postcards", "/equipment", "/tips", "/contact"]
 
 htmls = glob.glob(os.path.join(S.WEB, "*.html"))
 lastmod = datetime.date.fromtimestamp(max(os.path.getmtime(p) for p in htmls)).isoformat()

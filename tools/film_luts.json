@@ -1,0 +1,280 @@
+{
+ "schema": 1,
+ "n": 33,
+ "k": 6,
+ "input": "sRGB",
+ "output": "sRGB",
+ "engine": {
+  "name": "spektrafilm",
+  "version": "0.3.4",
+  "commit": "3bb2c2d2801ff68b92019cf1dbcbb133d60832bc",
+  "url": "https://github.com/andreavolpato/spektrafilm",
+  "license": "CC BY-SA 4.0"
+ },
+ "stocks": [
+  {
+   "id": "portra400",
+   "name": "Portra 400",
+   "maker": "Kodak",
+   "iso": 400,
+   "kind": "neg",
+   "film": "kodak_portra_400",
+   "paper": "kodak_portra_endura",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.1,
+   "chip": [
+    "#101213",
+    "#909393",
+    "#d5d6d5"
+   ],
+   "blurb": "人像负片。肤色偏暖，高光收得柔。",
+   "file": "/film/portra400.png",
+   "bytes": 27100,
+   "sha256": "c85ab818fda84d79c0b03cca06ab54561ad6b0dc361c7af0881c17ba8bd17547"
+  },
+  {
+   "id": "portra160",
+   "name": "Portra 160",
+   "maker": "Kodak",
+   "iso": 160,
+   "kind": "neg",
+   "film": "kodak_portra_160",
+   "paper": "kodak_portra_endura",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.07,
+   "chip": [
+    "#101314",
+    "#919395",
+    "#d3d6d6"
+   ],
+   "blurb": "Portra 里最细的一档，反差略高。",
+   "file": "/film/portra160.png",
+   "bytes": 26712,
+   "sha256": "ba96d32cdfd67bdcd6f2496ed5378b6ca8cde5e2c65238297bddc4d4db4a0541"
+  },
+  {
+   "id": "ektar100",
+   "name": "Ektar 100",
+   "maker": "Kodak",
+   "iso": 100,
+   "kind": "neg",
+   "film": "kodak_ektar_100",
+   "paper": "kodak_portra_endura",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.05,
+   "chip": [
+    "#121213",
+    "#919395",
+    "#d4d6d6"
+   ],
+   "blurb": "风光负片。颗粒极细，蓝绿很足。",
+   "file": "/film/ektar100.png",
+   "bytes": 28199,
+   "sha256": "875dbaa0d0ebdb6a0c824a77f926e58c45f337a91fdebd7f11ab16709b18b5e1"
+  },
+  {
+   "id": "gold200",
+   "name": "Gold 200",
+   "maker": "Kodak",
+   "iso": 200,
+   "kind": "neg",
+   "film": "kodak_gold_200",
+   "paper": "kodak_portra_endura",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.09,
+   "chip": [
+    "#101213",
+    "#919394",
+    "#d5d6d4"
+   ],
+   "blurb": "街拍卷。偏黄，整体压得暗一点。",
+   "file": "/film/gold200.png",
+   "bytes": 26642,
+   "sha256": "ba85205970f57c987a0711b77737bc333fc85d24d1a609c24ec82c874741f0cf"
+  },
+  {
+   "id": "ultramax400",
+   "name": "UltraMax 400",
+   "maker": "Kodak",
+   "iso": 400,
+   "kind": "neg",
+   "film": "kodak_ultramax_400",
+   "paper": "kodak_portra_endura",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.11,
+   "chip": [
+    "#111314",
+    "#909292",
+    "#d4d5d5"
+   ],
+   "blurb": "Gold 的浓烈版，红黄更冲。",
+   "file": "/film/ultramax400.png",
+   "bytes": 26657,
+   "sha256": "fff6f81c5b541624118020a96be70fe1f8f33628fa8d85dbff8ee3c4e7a6ea65"
+  },
+  {
+   "id": "vision500t",
+   "name": "Vision3 500T",
+   "maker": "Kodak",
+   "iso": 500,
+   "kind": "cine",
+   "film": "kodak_vision3_500t",
+   "paper": "kodak_2383",
+   "scan_film": false,
+   "stops": 3.5,
+   "gain": 2.0365,
+   "grain": 0.07,
+   "chip": [
+    "#040806",
+    "#9d9996",
+    "#d9d6ca"
+   ],
+   "blurb": "电影灯光卷。阴影偏青、高光偏暖。",
+   "file": "/film/vision500t.png",
+   "bytes": 26491,
+   "sha256": "9882871999818c582c4f13750eb39e63268d9a73e7c83cf52c92ac068bbcc666"
+  },
+  {
+   "id": "vision250d",
+   "name": "Vision3 250D",
+   "maker": "Kodak",
+   "iso": 250,
+   "kind": "cine",
+   "film": "kodak_vision3_250d",
+   "paper": "kodak_2383",
+   "scan_film": false,
+   "stops": 3.5,
+   "gain": 2.0365,
+   "grain": 0.06,
+   "chip": [
+    "#040806",
+    "#9c9996",
+    "#d8d6ca"
+   ],
+   "blurb": "电影日光卷。颜色干净，层次平顺。",
+   "file": "/film/vision250d.png",
+   "bytes": 26997,
+   "sha256": "140deed6c487a6df57ac971ba109febebb5b0684a85e7f21014a4044ed8355c1"
+  },
+  {
+   "id": "ektachrome",
+   "name": "Ektachrome 100",
+   "maker": "Kodak",
+   "iso": 100,
+   "kind": "rev",
+   "film": "kodak_ektachrome_100",
+   "paper": null,
+   "scan_film": true,
+   "stops": 3.5,
+   "gain": 2.0365,
+   "grain": 0.05,
+   "chip": [
+    "#0b0908",
+    "#9f9e9a",
+    "#d8d5d5"
+   ],
+   "blurb": "反转片。颜色直接，反差大。",
+   "file": "/film/ektachrome.png",
+   "bytes": 25416,
+   "sha256": "e20e68589d974fdc3944287a3c02fe3eabc0e84054cd96da04318e6850b9bf30"
+  },
+  {
+   "id": "pro400h",
+   "name": "Pro 400H",
+   "maker": "Fujifilm",
+   "iso": 400,
+   "kind": "neg",
+   "film": "fujifilm_pro_400h",
+   "paper": "fujifilm_crystal_archive_typeii",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.09,
+   "chip": [
+    "#081012",
+    "#939392",
+    "#d8d7d4"
+   ],
+   "blurb": "富士人像卷。阴影偏青绿，高光发白。",
+   "file": "/film/pro400h.png",
+   "bytes": 28038,
+   "sha256": "141092eacdd56b66fea6b18d2f7ccee5cab4b73fe9c8e41d1afbabbc20dff5d6"
+  },
+  {
+   "id": "velvia",
+   "name": "Velvia 100",
+   "maker": "Fujifilm",
+   "iso": 100,
+   "kind": "rev",
+   "film": "fujifilm_velvia_100",
+   "paper": null,
+   "scan_film": true,
+   "stops": 3.5,
+   "gain": 2.0365,
+   "grain": 0.04,
+   "chip": [
+    "#030305",
+    "#a8a6a5",
+    "#d4d5d4"
+   ],
+   "blurb": "风光反转片。蓝绿和洋红极饱和。",
+   "file": "/film/velvia.png",
+   "bytes": 27273,
+   "sha256": "aa936b2f48f6af2b3d0cf3e154ac059fada0c26641a4c2f2070ef1d010529e36"
+  },
+  {
+   "id": "xtra400",
+   "name": "X-Tra 400",
+   "maker": "Fujifilm",
+   "iso": 400,
+   "kind": "neg",
+   "film": "fujifilm_xtra_400",
+   "paper": "fujifilm_crystal_archive_typeii",
+   "scan_film": false,
+   "stops": 3.25,
+   "gain": 1.7125,
+   "grain": 0.1,
+   "chip": [
+    "#071012",
+    "#989999",
+    "#dbdad8"
+   ],
+   "blurb": "富士街拍卷。偏冷偏青。",
+   "file": "/film/xtra400.png",
+   "bytes": 30767,
+   "sha256": "5200cfe0186f8596f470ef27c4afee009e47bf64c424a36d99ea982e8698382a"
+  },
+  {
+   "id": "kodachrome",
+   "name": "Kodachrome 64",
+   "maker": "Kodak",
+   "iso": 64,
+   "kind": "rev",
+   "film": "kodak_kodachrome_64",
+   "paper": null,
+   "scan_film": true,
+   "stops": 3.5,
+   "gain": 2.0365,
+   "grain": 0.04,
+   "chip": [
+    "#100d0a",
+    "#9c9a97",
+    "#cecdc3"
+   ],
+   "blurb": "老反转片。暖黄、低饱和，像旧杂志。",
+   "file": "/film/kodachrome.png",
+   "bytes": 23700,
+   "sha256": "ae31f96ec1e37fdc472b4f48d094e447242599358a7e6800f0c21c767f2d0c11"
+  }
+ ]
+}

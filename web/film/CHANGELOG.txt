@@ -1,0 +1,22 @@
+spektrafilm LUTs - CHANGELOG
+===========================
+
+本目录的 *.png 是从 spektrafilm 的胶片档案派生出来的 3D 查找表(LUT),
+许可沿用 CC BY-SA 4.0,署名与许可见同目录的 LICENSE.txt。
+
+    spektrafilm by Andrea Volpato
+    https://github.com/andreavolpato/spektrafilm
+    Licensed CC BY-SA 4.0
+    Modified by 楠萍 (nanping.kdns.fr) - 见下
+
+改动(相对于原胶片档案):
+  - 引擎:spektrafilm 0.3.4 (commit 3bb2c2d2801f)
+  - 每种胶片用 tools/bake_film_luts.py(本站仓库)在 sRGB 输入 → sRGB 输出下取样成 33×33×33 的 LUT,
+    不再是完整的光谱模型;颗粒、光晕、扩散等空间效果没有烤进去(查找表装不下逐点以外的效果)。
+  - 输入端加了线性增益,让源白点落在胶片中灰以上若干档(负片 3.25 档,电影负片与反转片 3.5 档),
+    否则白色只有 0.82,画面发灰。每种胶片的档数与增益记在 tools/film_luts.json 里。
+  - 反转片(Ektachrome / Velvia / Kodachrome)走"直接扫描胶片"的路径,不经过相纸。
+  - LUT 量化成 8 位,打包成 6×6 块、每块 33×33 像素的 PNG(198×198):块号 = 蓝,块内 x = 红、y = 绿。
+
+胶片与相纸的名称是其各自所有者的商标,这里只用来说明所模拟的胶片;
+本站与 Kodak、Fujifilm 没有关系,也未获其认可。

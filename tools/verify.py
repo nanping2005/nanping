@@ -39,7 +39,7 @@ print("== 资源版本号(页面里的 ?v= 要和文件内容对得上;改了文
 stale = 0
 for p in sorted(glob.glob(os.path.join(WEB, "*.html"))):
     s = open(p, encoding="utf-8", errors="ignore").read()
-    for ref, ver in set(re.findall(r"/(assets/site\.(?:css|js)|font/serif-sc-400\.woff2)\?v=([0-9a-f]+)", s)):
+    for ref, ver in set(re.findall(r"/(assets/(?:site\.(?:css|js)|postcards\.js)|font/serif-sc-400\.woff2)\?v=([0-9a-f]+)", s)):
         with open(os.path.join(WEB, ref.replace("/", os.sep)), "rb") as f:
             real = hashlib.md5(f.read()).hexdigest()[:8]
         if real != ver:

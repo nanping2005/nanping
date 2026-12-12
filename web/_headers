@@ -3,6 +3,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /vendor/*
   Cache-Control: public, max-age=31536000, immutable
+/film/*.png
+  Cache-Control: public, max-age=31536000, immutable
 /img/p/*
   Cache-Control: public, max-age=2592000
 /img/films/*

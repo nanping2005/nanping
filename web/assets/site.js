@@ -1653,6 +1653,31 @@
     fadeImgs(document, sig);
   }
 
+  /* 明信片工作室:代码在 postcards.js(比较大),只有那一页才加载;软导航进来时 <main> 换了、脚本没重载,
+     所以入口挂在这里,看到 [data-studio] 再把脚本插进来。脚本地址带内容版本号,写在 data-js 上 */
+  var studioJs = null;
+  function initStudio(sig) {
+    var root = $("[data-studio]");
+    if (!root) return;
+    var start = function () { if (window.NPStudio && root.isConnected && !sig.aborted) window.NPStudio(root, sig); };
+    if (window.NPStudio) { start(); return; }
+    if (!studioJs) {
+      studioJs = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = root.getAttribute("data-js") || "/assets/postcards.js";
+        s.async = true;
+        s.onload = function () { resolve(); };
+        s.onerror = function () { studioJs = null; reject(new Error("postcards.js 加载失败")); };
+        document.head.appendChild(s);
+      });
+    }
+    studioJs.then(start).catch(function (e) {
+      console.error("[site] studio", e);
+      var n = $("[data-st-fail]", root);
+      if (n) n.hidden = false;
+    });
+  }
+
   function initPage() {
     teardownPage();
     pageCtl = new AbortController();
@@ -1666,6 +1691,7 @@
     initWall(sig);
     initCheckup(sig);
     initGrader(sig);
+    initStudio(sig);           /* 明信片工作室:只有 /postcards 页有 [data-studio] */
     initVideos();
     initForm(sig);
     bindFullPlayer(sig);
@@ -1724,6 +1750,8 @@
   });
 
   /* ================= 启动 ================= */
+  /* 给按需加载的页面脚本用的几个小工具(postcards.js),不在全局散落别的变量 */
+  window.NP = { saveBlob: saveBlob, photoSrc: photoSrc, thumb: thumb, isSmall: isSmall };
   initPage();
   fetch("/music/music.json").then(function (r) { return r.json(); }).then(function (data) {
     if (!Array.isArray(data) || !data.length) { music.hidden = true; return; }

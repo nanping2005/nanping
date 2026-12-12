@@ -16,7 +16,7 @@ IMG_P = os.path.join(WEB, "img", "p")
 MANIFEST = os.path.join(ROOT, "tools", "photo_manifest.json")
 SITE = "https://nanping.kdns.fr"
 
-NAV = [("/portfolio", "作品"), ("/cinema", "电影感"), ("/blog", "动态"), ("/about", "关于"), ("/contact", "联系")]
+NAV = [("/portfolio", "作品"), ("/cinema", "电影感"), ("/postcards", "明信片"), ("/blog", "动态"), ("/about", "关于"), ("/contact", "联系")]
 MORE = [("/services", "服务项目"), ("/equipment", "器材"), ("/tips", "摄影技巧")]
 
 _manifest = None
